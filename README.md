@@ -3,7 +3,7 @@
 Prototipo académico (Inteligencia Artificial Aplicada): un rover simulado que decide con una **red neuronal**,
 **lógica difusa** y un **algoritmo genético**, bajo un supervisor de seguridad.
 
-> **Archivo a ejecutar: [`ARES_X.ipynb`](ARES_X.ipynb)** — es el único archivo necesario; no hay que subir nada más.
+> **Archivo a ejecutar: [`ARES_X.ipynb`](ARES_X.ipynb)** — es el único archivo que hay que subir a Colab.
 
 ## Cómo ejecutarlo
 
