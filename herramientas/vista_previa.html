@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ARES-X · vista previa de módulos 3D</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#ddd;font:12px system-ui}#info{position:fixed;top:6px;left:8px;z-index:2;background:#0008;padding:4px 8px;border-radius:4px}canvas{display:block}</style>
+</head><body><div id="info">cargando…</div>
+<script type="module">
+// Vista previa aislada de vista3d_entorno.js y vista3d_rover.js (sin Python).
+// Uso: python -m http.server 8765 --bind 127.0.0.1  (desde la raíz del proyecto) y abrir
+//   http://127.0.0.1:8765/herramientas/vista_previa.html?mundo=Marte&noche=0&tormenta=0&muestreo=0&cam=cerca
+import * as THREE from "https://esm.sh/three@0.170.0";
+import { OrbitControls } from "https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js";
+const q = new URLSearchParams(location.search);
+const info = document.getElementById("info");
+try {
+  const fuente = (await (await fetch("../ares_x/vista3d_entorno.js")).text()) + "\n" + (await (await fetch("../ares_x/vista3d_rover.js")).text());
+  const mod = new Function("THREE", fuente + "\nreturn {crearEntorno, crearRover, crearSonda};")(THREE);
+  const mundo = await (await fetch(`mundo_${q.get("mundo") || "Marte"}.json`)).json();
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  document.body.appendChild(renderer.domElement);
+  const escena = new THREE.Scene();
+  const camara = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 800);
+  const controles = new OrbitControls(camara, renderer.domElement); controles.enableDamping = true;
+  const entorno = mod.crearEntorno(THREE, escena, mundo);
+  const n = mundo.n, b = mundo.base;
+  const centro = new THREE.Vector3(b[1] + 0.5 - n / 2 + 3, 0, b[0] + 0.5 - n / 2 + 3);
+  const rover = (mundo.modo === "sonda" ? mod.crearSonda : mod.crearRover)(THREE); escena.add(rover);
+  const cerca = q.get("cam") === "cerca";
+  camara.position.set(centro.x + (cerca ? 2.2 : 9), cerca ? 1.4 : 8, centro.z + (cerca ? 2.6 : 11));
+  controles.target.copy(centro);
+  const ctx = { noche: +(q.get("noche") || 0), polvo: +(q.get("tormenta") || 0) * 0.7, tormenta: q.get("tormenta") === "1", eventos: [], rover: rover.position };
+  let t0 = performance.now(), ultimo = t0;
+  info.textContent = `${mundo.planeta} · ${mundo.modo} · rasgos: ${(mundo.apariencia?.rasgos || []).join(", ")}`;
+  function cuadro(ahora) {
+    requestAnimationFrame(cuadro);
+    const dt = Math.min((ahora - ultimo) / 1000, 0.05), t = (ahora - t0) / 1000; ultimo = ahora;
+    const a = t * 0.15, x = centro.x + Math.cos(a) * 2, z = centro.z + Math.sin(a) * 2;
+    rover.position.set(x, entorno.alturaCont(x, z) + (mundo.modo === "sonda" ? 1.6 : 0), z);
+    rover.rotation.y = -a;
+    rover.userData.animar?.(dt, t, { moviendo: true, velocidad: 0.6, muestreando: q.get("muestreo") === "1", noche: ctx.noche, estado: "EXPLORACION" });
+    entorno.actualizar(dt, t, ctx);
+    controles.update(); renderer.render(escena, camara);
+  }
+  requestAnimationFrame(cuadro);
+  window.__listo = true;
+} catch (e) { info.textContent = "ERROR: " + e; console.error(e); window.__error = String(e); }
+</script></body></html>

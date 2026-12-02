@@ -1,0 +1,138 @@
+{
+ "voraz": {
+  "0.6": {
+   "exito_pct": 97.5,
+   "frac_ciencia": 0.8305200000000003,
+   "sitios": 5.8875,
+   "energia_wh": 547.608875,
+   "bateria_pct": 52.02374999999999,
+   "pasos": 122.7875,
+   "violaciones": 0,
+   "dif_frac_ciencia": {
+    "media": -0.09100999999999995,
+    "ic95": [
+     -0.11222199999999996,
+     -0.07209474999999997
+    ]
+   },
+   "dif_energia_consumida_wh": {
+    "media": -5.087375,
+    "ic95": [
+     -44.433021875,
+     38.8641874999999
+    ]
+   }
+  },
+  "0.8": {
+   "exito_pct": 95.0,
+   "frac_ciencia": 0.9260987500000001,
+   "sitios": 5.9125,
+   "energia_wh": 584.228,
+   "bateria_pct": 50.141125,
+   "pasos": 126.45,
+   "violaciones": 0,
+   "dif_frac_ciencia": {
+    "media": 0.0045687499999999565,
+    "ic95": [
+     -0.012541500000000037,
+     0.022224031249999936
+    ]
+   },
+   "dif_energia_consumida_wh": {
+    "media": 31.53175,
+    "ic95": [
+     -14.537528125000007,
+     84.60763437499979
+    ]
+   }
+  },
+  "1.0": {
+   "exito_pct": 98.75,
+   "frac_ciencia": 0.990155,
+   "sitios": 5.9375,
+   "energia_wh": 617.5653749999999,
+   "bateria_pct": 49.453875,
+   "pasos": 128.7625,
+   "violaciones": 0,
+   "dif_frac_ciencia": {
+    "media": 0.068625,
+    "ic95": [
+     0.053993312499999994,
+     0.08403024999999999
+    ]
+   },
+   "dif_energia_consumida_wh": {
+    "media": 64.86912500000001,
+    "ic95": [
+     19.325793750000003,
+     113.76913437499984
+    ]
+   }
+  }
+ },
+ "voraz_06_reproduce_sin_ag": true,
+ "hibrido": {
+  "exito_pct": 100.0,
+  "frac_ciencia": 0.92153,
+  "sitios": 5.9375,
+  "energia_wh": 552.69625,
+  "bateria_pct": 52.612625,
+  "pasos": 120.2125,
+  "violaciones": 0
+ },
+ "ablaciones_energia": {
+  "sin_rna": {
+   "bateria_final_pct": {
+    "media": 0.4669999999999991,
+    "ic95": [
+     -2.9853750000000003,
+     4.0295499999999835
+    ]
+   },
+   "energia_consumida_wh": {
+    "media": 85.33525,
+    "ic95": [
+     41.8101625,
+     131.2735125
+    ]
+   }
+  },
+  "sin_difuso": {
+   "bateria_final_pct": {
+    "media": -5.919,
+    "ic95": [
+     -9.1924125,
+     -2.9239750000000018
+    ]
+   },
+   "energia_consumida_wh": {
+    "media": 37.991375000000005,
+    "ic95": [
+     2.5458906250000006,
+     70.99329375
+    ]
+   }
+  }
+ },
+ "proximidad": {
+  "pasos": 9617,
+  "vetos_s14": 74,
+  "fallo_simulado": 121,
+  "vetos_s14_fallo_simulado": 74
+ },
+ "rna_sin_sobremuestreo": {
+  "accuracy": 0.9480787037037037,
+  "f1_macro": 0.9179550958280844,
+  "recall_barranco": 0.9697674418604653,
+  "recall_veto": 0.9846511627906978,
+  "ece": 0.002755831553819487,
+  "repeticiones": 5,
+  "distribucion": {
+   "seguro": 0.6718,
+   "rugoso": 0.1132,
+   "blando": 0.0847,
+   "peligroso": 0.0806,
+   "precipicio": 0.0498
+  }
+ }
+}

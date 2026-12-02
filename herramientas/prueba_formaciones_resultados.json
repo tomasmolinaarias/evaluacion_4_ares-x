@@ -1,0 +1,332 @@
+{
+  "fase": "verde",
+  "cuerpos": [
+    {
+      "nombre": "Marte",
+      "instancias": 1686,
+      "vertices": 72180,
+      "contactos": 29050,
+      "maxError": 4.595387588235411e-7,
+      "maxAltura": 0.39756470918655396,
+      "tipos": [
+        "roca ventifacta",
+        "ondas de arena",
+        "blueberries de hematita"
+      ],
+      "ocultas": 1,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 3,
+        "texturas": 3,
+        "instancias": 3
+      },
+      "pixelesDetalle": 84991
+    },
+    {
+      "nombre": "Titan",
+      "instancias": 493,
+      "vertices": 17172,
+      "contactos": 11187,
+      "maxError": 2.593987176169321e-7,
+      "maxAltura": 0.10999999940395355,
+      "tipos": [
+        "duna lineal",
+        "guijarro de hielo"
+      ],
+      "ocultas": 2,
+      "liberados": {
+        "geometrias": 2,
+        "materiales": 2,
+        "texturas": 2,
+        "instancias": 2
+      },
+      "pixelesDetalle": 128062
+    },
+    {
+      "nombre": "Europa",
+      "instancias": 192,
+      "vertices": 7920,
+      "contactos": 4464,
+      "maxError": 0.0000030298186575183905,
+      "maxAltura": 0.3199999928474426,
+      "tipos": [
+        "cresta doble",
+        "grieta rojiza",
+        "bloque de hielo inclinado"
+      ],
+      "ocultas": 4,
+      "liberados": {
+        "geometrias": 2,
+        "materiales": 7,
+        "texturas": 3,
+        "instancias": 3
+      },
+      "pixelesDetalle": 81179
+    },
+    {
+      "nombre": "Io",
+      "instancias": 352,
+      "vertices": 18339,
+      "contactos": 6933,
+      "maxError": 1.3415484245715703e-7,
+      "maxAltura": 0.4300000071525574,
+      "tipos": [
+        "depósito rojo de azufre",
+        "depósito amarillo de azufre",
+        "cono de azufre",
+        "fumarola de azufre",
+        "lava enfriada",
+        "fisura naranja de lava enfriada"
+      ],
+      "ocultas": 4,
+      "liberados": {
+        "geometrias": 6,
+        "materiales": 8,
+        "texturas": 6,
+        "instancias": 6
+      },
+      "pixelesDetalle": 60178
+    },
+    {
+      "nombre": "Encelado",
+      "instancias": 1419,
+      "vertices": 61794,
+      "contactos": 20646,
+      "maxError": 2.980281574305188e-7,
+      "maxAltura": 0.5199999809265137,
+      "tipos": [
+        "penitente de hielo",
+        "escarcha",
+        "surtidor de hielo",
+        "boca de géiser"
+      ],
+      "ocultas": 5,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 6,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 140857
+    },
+    {
+      "nombre": "Triton",
+      "instancias": 1447,
+      "vertices": 62771,
+      "contactos": 20873,
+      "maxError": 3.792832329665985e-7,
+      "maxAltura": 0.5199999809265137,
+      "tipos": [
+        "penitente de hielo",
+        "escarcha",
+        "mancha de géiser",
+        "surtidor de hielo",
+        "boca de géiser"
+      ],
+      "ocultas": 5,
+      "liberados": {
+        "geometrias": 4,
+        "materiales": 7,
+        "texturas": 5,
+        "instancias": 5
+      },
+      "pixelesDetalle": 124255
+    },
+    {
+      "nombre": "Luna",
+      "instancias": 2011,
+      "vertices": 122322,
+      "contactos": 28697,
+      "maxError": 4.135132911087247e-7,
+      "maxAltura": 0.3251049220561981,
+      "tipos": [
+        "microcráter",
+        "fondo de microcráter",
+        "eyecta",
+        "piedra de regolito"
+      ],
+      "ocultas": 7,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 4,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 128365
+    },
+    {
+      "nombre": "Mercurio",
+      "instancias": 1950,
+      "vertices": 118602,
+      "contactos": 27777,
+      "maxError": 4.1579691660575957e-7,
+      "maxAltura": 0.32276076078414917,
+      "tipos": [
+        "microcráter",
+        "fondo de microcráter",
+        "eyecta",
+        "piedra de regolito"
+      ],
+      "ocultas": 7,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 4,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 123702
+    },
+    {
+      "nombre": "Calisto",
+      "instancias": 2084,
+      "vertices": 126768,
+      "contactos": 29768,
+      "maxError": 3.7449782069876036e-7,
+      "maxAltura": 0.3253531754016876,
+      "tipos": [
+        "microcráter",
+        "fondo de microcráter",
+        "eyecta",
+        "piedra de regolito"
+      ],
+      "ocultas": 8,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 4,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 152123
+    },
+    {
+      "nombre": "Ceres",
+      "instancias": 1881,
+      "vertices": 114402,
+      "contactos": 26777,
+      "maxError": 9.208841437735593e-7,
+      "maxAltura": 0.3228265941143036,
+      "tipos": [
+        "microcráter",
+        "fondo de microcráter",
+        "eyecta",
+        "piedra de regolito"
+      ],
+      "ocultas": 7,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 6,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 194119
+    },
+    {
+      "nombre": "Pluton",
+      "instancias": 536,
+      "vertices": 23826,
+      "contactos": 6867,
+      "maxError": 3.496790630386215e-7,
+      "maxAltura": 0.40871068835258484,
+      "tipos": [
+        "bloque de hielo de agua",
+        "polígono de nitrógeno",
+        "escarcha de nitrógeno"
+      ],
+      "ocultas": 1,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 5,
+        "texturas": 3,
+        "instancias": 3
+      },
+      "pixelesDetalle": 155452
+    },
+    {
+      "nombre": "Venus",
+      "instancias": 745,
+      "vertices": 63906,
+      "contactos": 22763,
+      "maxError": 4.298633493604598e-8,
+      "maxAltura": 0.09000000357627869,
+      "tipos": [
+        "panqueque volcánico",
+        "borde del domo",
+        "colada basáltica"
+      ],
+      "ocultas": 2,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 3,
+        "texturas": 3,
+        "instancias": 3
+      },
+      "pixelesDetalle": 219010
+    },
+    {
+      "nombre": "Tierra",
+      "instancias": 1060,
+      "vertices": 42824,
+      "contactos": 15892,
+      "maxError": 4.1204703277175625e-7,
+      "maxAltura": 0.2199181318283081,
+      "tipos": [
+        "piedra terrestre",
+        "pasto bajo",
+        "arbusto bajo"
+      ],
+      "ocultas": 1,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 3,
+        "texturas": 3,
+        "instancias": 3
+      },
+      "pixelesDetalle": 43051
+    },
+    {
+      "nombre": "Ganimedes",
+      "instancias": 1164,
+      "vertices": 38412,
+      "contactos": 27936,
+      "maxError": 7.684966227827772e-7,
+      "maxAltura": 0.054999999701976776,
+      "tipos": [
+        "surco paralelo claro"
+      ],
+      "ocultas": 4,
+      "liberados": {
+        "geometrias": 1,
+        "materiales": 1,
+        "texturas": 1,
+        "instancias": 1
+      },
+      "pixelesDetalle": 178608
+    },
+    {
+      "nombre": "Jupiter",
+      "sonda": true,
+      "instancias": 0,
+      "pixelesDetalle": 0
+    },
+    {
+      "nombre": "Saturno",
+      "sonda": true,
+      "instancias": 0,
+      "pixelesDetalle": 0
+    },
+    {
+      "nombre": "Urano",
+      "sonda": true,
+      "instancias": 0,
+      "pixelesDetalle": 0
+    },
+    {
+      "nombre": "Neptuno",
+      "sonda": true,
+      "instancias": 0,
+      "pixelesDetalle": 0
+    }
+  ],
+  "errores": [],
+  "ok": true
+}

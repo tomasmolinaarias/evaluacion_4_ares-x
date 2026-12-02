@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>ARES-X · Laboratorio de cine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#e6e9ee;font:15px system-ui}header{padding:18px 24px;background:#19222d}h1{font-size:22px;margin:0 0 6px}p{margin:4px 0;color:#a7b7c7}nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 24px}button,select{background:#29394b;color:#fff;border:1px solid #5c7186;border-radius:6px;padding:9px 14px;cursor:pointer}button[aria-pressed=true]{border-color:#ffb161;background:#684427}label{display:flex;gap:8px;align-items:center}#vista{height:calc(100vh - 210px);min-height:360px}canvas{display:block;width:100%;height:100%}footer{padding:10px 24px;color:#a8bfce;font-variant-numeric:tabular-nums}#error{color:#ffb2a4;white-space:pre-wrap;padding:12px}
+</style>
+</head>
+<body>
+<header><h1>ARES-X · Cámara de cine y post-producción</h1><p>Three.js r170 · 1 celda = 1 unidad · Y arriba · seis tomas automáticas cada 6–10 s</p></header>
+<nav>
+<button id="post" aria-pressed="true">Post-producción: sí</button>
+<label>Cuerpo <select id="tinte"><option>Marte</option><option>Europa</option><option>Encélado</option><option>Titán</option><option>Venus</option><option>Júpiter</option></select></label>
+<button id="cine" aria-pressed="false">Modo cine: no</button>
+<button id="momento">Meteorito · cámara lenta</button>
+<label>Desenfoque <input id="bokeh" type="checkbox"></label>
+</nav>
+<div id="vista"></div><footer id="estado">Cargando módulos desde esm.sh…</footer><div id="error"></div>
+<script type="module">
+window.addEventListener('error', e => document.querySelector('#error').textContent += e.message + '\n');
+window.addEventListener('unhandledrejection', e => document.querySelector('#error').textContent += String(e.reason) + '\n');
+try {
+  const THREE = await import('https://esm.sh/three@0.170.0');
+  const { OrbitControls } = await import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+  const nombres = ['EffectComposer','RenderPass','UnrealBloomPass','BokehPass','ShaderPass','OutputPass'];
+  const modulos = await Promise.all(nombres.map(n => import(`https://esm.sh/three@0.170.0/examples/jsm/postprocessing/${n}.js`)));
+  const clases = Object.fromEntries(nombres.map((n,i) => [n, modulos[i][n]]));
+  const fuente = await (await fetch('../ares_x/vista3d_cine.js')).text();
+  const { crearDirector, crearPostpro } = new Function('THREE', fuente + '\nreturn {crearDirector, crearPostpro};')(THREE);
+  const vista = document.querySelector('#vista');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1;
+  vista.appendChild(renderer.domElement);
+  const escena = new THREE.Scene(); escena.background = new THREE.Color('#161f30');
+  escena.fog = new THREE.Fog('#161f30', 17, 35);
+  escena.add(new THREE.HemisphereLight(0xc0dfff, 0x51351e, 1.6));
+  const sol = new THREE.DirectionalLight(0xffe0bd, 3); sol.position.set(-4, 8, 5); escena.add(sol);
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(24,24), new THREE.MeshStandardMaterial({color:0x6b5347,roughness:0.94}));
+  suelo.rotation.x = -Math.PI/2; suelo.position.y = -0.01; escena.add(suelo);
+  const rejilla = new THREE.GridHelper(24,24,0xb29271,0x75635c); rejilla.position.y = 0.003; escena.add(rejilla);
+  for (const [x,z,tamano] of [[-2,-2,0.8],[2,-2,1.1],[-3,1,0.6],[3,2,0.9],[0,-4,1.4]]) {
+    const cubo = new THREE.Mesh(new THREE.BoxGeometry(tamano,tamano,tamano),new THREE.MeshStandardMaterial({color:0x8a8581,roughness:0.8}));
+    cubo.position.set(x,tamano/2,z); escena.add(cubo);
+  }
+  const esfera = new THREE.Mesh(new THREE.SphereGeometry(0.3,32,24),new THREE.MeshStandardMaterial({color:0xff9c25,emissive:0xff6609,emissiveIntensity:9,roughness:0.4}));
+  esfera.position.set(-1.45,0.8,0.1); escena.add(esfera);
+  const luz = new THREE.PointLight(0xff8a26,4,5); luz.position.copy(esfera.position); escena.add(luz);
+  let robot, respaldo = false;
+  try {
+    const src = await (await fetch('../ares_x/vista3d_rover.js')).text();
+    const { crearRoverOruga } = new Function('THREE', src + '\nreturn {crearRoverOruga};')(THREE);
+    robot = crearRoverOruga(THREE);
+    if (!robot?.isObject3D) throw Error('El rover no devuelve un Object3D');
+  } catch (e) {
+    respaldo = true;
+    robot = new THREE.Mesh(new THREE.BoxGeometry(0.6,0.6,0.7),new THREE.MeshStandardMaterial({color:0xe3c478}));
+    robot.position.y = 0.3;
+    console.warn('Rover en edición; usando cubo de respaldo:',String(e));
+  }
+  escena.add(robot);
+  const camara = new THREE.PerspectiveCamera(48,1,0.03,100);
+  camara.position.set(4,3,5);
+  const controles = new OrbitControls(camara,renderer.domElement); controles.target.set(0,0.4,0); controles.enableDamping = true; controles.update();
+  const director = crearDirector(THREE,camara,controles);
+  const postpro = crearPostpro(THREE,renderer,clases);
+  const info = {objetivo:robot.position,rumbo:0,alturaSuelo:()=>0,n:16,modo:'rover'};
+  let t = 0, mundo = 0, mover = true;
+  const muestras = [];
+  const estado = document.querySelector('#estado');
+  const configuracion = {bloom:0.65,desenfoque:0,enfoque:3,tinte:'Marte'};
+  const render = () => {
+    configuracion.enfoque = camara.position.distanceTo(robot.position.clone().add(new THREE.Vector3(0,0.4,0)));
+    const solicitado = document.querySelector('#bokeh').checked;
+    configuracion.desenfoque = solicitado ? (director.escalaTiempo()<0.95 ? 0.8 : director.activo ? 0.4 : 0.2) : 0;
+    postpro.configurar(configuracion); postpro.render(escena,camara);
+    estado.textContent = `Tiempo real: ${t.toFixed(2)} s · Mundo: ${mundo.toFixed(2)} s · Escala: ${director.escalaTiempo().toFixed(3)}× · ${director.activo?'Cine automático':'OrbitControls'} · ${configuracion.tinte} · ${respaldo?'Cubo de respaldo':'Rover de orugas'}`;
+  };
+  function paso(dt) {
+    t += dt; director.actualizar(dt,t,info);
+    const escalado = dt * director.escalaTiempo(); mundo += escalado;
+    if (mover) {
+      robot.position.x = Math.sin(mundo*0.35)*0.55;
+      robot.rotation.y = info.rumbo = Math.cos(mundo*0.35)*0.2;
+      robot.userData.animar?.(escalado,mundo,{velocidad:0.3,moviendo:true});
+    }
+    if (!director.activo) controles.update();
+    muestras.push({t,escala:director.escalaTiempo()}); if(muestras.length>600) muestras.shift();
+  }
+  const ajustar = () => {const w=vista.clientWidth,h=vista.clientHeight;renderer.setSize(w,h);camara.aspect=w/h;camara.updateProjectionMatrix();postpro.ajustar(w,h);render();};
+  new ResizeObserver(ajustar).observe(vista); ajustar();
+  const actualizarBoton = (id,activo,texto) => {const b=document.querySelector(id);b.setAttribute('aria-pressed',String(activo));b.textContent=texto+(activo?'sí':'no');};
+  document.querySelector('#post').onclick = () => {postpro.setActivo(!postpro.activo);actualizarBoton('#post',postpro.activo,'Post-producción: ');render();};
+  document.querySelector('#tinte').onchange = e => {configuracion.tinte=e.target.value;render();};
+  document.querySelector('#cine').onclick = () => {director.activar(!director.activo);actualizarBoton('#cine',director.activo,'Modo cine: ');render();};
+  document.querySelector('#momento').onclick = () => director.momento('meteorito',esfera.position);
+  document.querySelector('#bokeh').onchange = render;
+  window.pruebaCine = {
+    THREE,clases,crearDirector,crearPostpro,renderer,escena,camara,controles,director,postpro,robot,esfera,info,configuracion,muestras,
+    get respaldo(){return respaldo;},
+    avanzar(segundos){for(let s=0;s<segundos-1e-9;s+=1/60)paso(Math.min(1/60,segundos-s));render();return {t,mundo,escala:director.escalaTiempo(),posicion:camara.position.toArray()};},
+    detenerRobot(){mover=false;},render,
+    pixeles(){const c=document.createElement('canvas');c.width=renderer.domElement.width;c.height=renderer.domElement.height;const ctx=c.getContext('2d');ctx.drawImage(renderer.domElement,0,0);return ctx.getImageData(0,0,c.width,c.height);}
+  };
+  if (!new URLSearchParams(location.search).has('manual')) {
+    let antes=performance.now();
+    function bucle(ahora){const dt=Math.min((ahora-antes)/1000,0.1);antes=ahora;paso(dt);render();requestAnimationFrame(bucle);}
+    requestAnimationFrame(bucle);
+  }
+  window.cineListo = true;
+} catch(e) {document.querySelector('#error').textContent=String(e.stack||e);console.error(e);}
+</script>
+</body>
+</html>

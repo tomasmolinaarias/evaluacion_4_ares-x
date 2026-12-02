@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARES-X · Instrumental de misión</title>
+<style>
+:root{color-scheme:dark;--ax-acento:#68d9ca}*{box-sizing:border-box}body{margin:0;background:#0b1523;color:#eaf4f7;font:14px/1.45 system-ui,sans-serif}header{max-width:1220px;margin:auto;padding:22px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:20px}h1{margin:2px 0;font-size:26px;letter-spacing:-.035em}.kicker{color:var(--ax-acento);font-size:10px;font-weight:750;letter-spacing:.18em;text-transform:uppercase}.nota{margin:2px 0;color:#a9bfcc;font-size:12px}nav{display:flex;gap:8px;flex-wrap:wrap}a{color:#bed0da;text-decoration:none;border:1px solid #304b5d;border-radius:8px;padding:7px 10px;font-size:12px}a:hover,a:focus-visible{border-color:var(--ax-acento);color:var(--ax-acento)}#catalogo{max-width:1220px;margin:auto;padding:0 24px 20px}.muestras{display:flex;align-items:center;gap:20px;padding:8px 0 14px;margin-bottom:12px;border-bottom:1px solid #243b4d}.muestras>div{display:flex;align-items:center;gap:12px}.muestras span{font-size:11px;color:#a9bfcc}.grilla{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.ficha{min-width:0;border:1px solid #294051;border-radius:12px;padding:9px 10px;background:linear-gradient(145deg,#152a3b,#102031)}.dibujos{height:43px;display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--ax-acento)}.dibujos svg{flex-shrink:0}.nombre{font-size:11px;margin-top:5px;color:#baceD8;letter-spacing:.025em}.pie{color:#7f9caa;font-size:11px;margin:12px 0 0}.escena{position:relative;margin:4px 12px 12px;height:calc(100vh - 88px);min-height:600px;border-radius:16px;background:radial-gradient(ellipse at 70% 75%,#24425a,#101c2b 60%);overflow:hidden}#resultados{position:fixed;inset:8px;z-index:20000;overflow:auto;background:#0b1523;color:#d7efdf;padding:20px;white-space:pre-wrap}body.final header{padding-top:12px;padding-bottom:6px}body.final h1{font-size:18px}body.final .nota{display:none}body:not(.final) .escena{display:none}[hidden]{display:none!important}@media(max-width:900px){.grilla{grid-template-columns:repeat(5,minmax(0,1fr))}header{align-items:flex-start;flex-direction:column;gap:10px}.muestras{flex-wrap:wrap}}@media(max-width:520px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}header,#catalogo{padding-left:14px;padding-right:14px}.dibujos{gap:2px}.ficha{padding:8px 6px}}
+</style>
+</head>
+<body>
+<header><div><div class="kicker">ARES-X · Sistema visual propio</div><h1>Instrumental de misión</h1><p class="nota">24 × 24 · trazo 1,75 · insignias obtenidas y pendientes · dibujos originales</p></div><nav aria-label="Vistas de prueba"><a href="?">Catálogo</a><a href="?vista=final&estrellas=3">Final · 3 estrellas</a><a href="?vista=final&estrellas=1">Final · 1 estrella</a><a href="?vista=final&siniconos=1">Sin módulo</a></nav></header>
+<main id="catalogo"><section class="muestras" aria-label="Variantes de estrellas"><div id="estrellas"></div><div id="tamanos"></div><span class="nota">Cada ficha: icono, insignia obtenida e insignia pendiente.</span></section><section class="grilla" aria-label="Todos los iconos" id="grilla"></section><p class="pie" id="conteo"></p></main>
+<div class="escena" id="escena"></div>
+<script src="../ares_x/vista3d_iconos.js"></script>
+<script src="../ares_x/vista3d_final.js"></script>
+<script>
+const parametros = new URLSearchParams(location.search);
+const moduloIconos = __modIconos();
+for (const nombre of moduloIconos.nombres) {
+  const ficha = document.createElement('article'); ficha.className = 'ficha';
+  const dibujos = document.createElement('div'); dibujos.className = 'dibujos';
+  dibujos.innerHTML = moduloIconos.icono(nombre, {tam:24, titulo:nombre}) + moduloIconos.insignia(nombre, {tam:38}) + moduloIconos.insignia(nombre, {tam:38, obtenido:false});
+  const etiqueta = document.createElement('div'); etiqueta.className = 'nombre'; etiqueta.textContent = nombre;
+  ficha.append(dibujos, etiqueta); document.querySelector('#grilla').append(ficha);
+}
+document.querySelector('#estrellas').innerHTML = moduloIconos.estrella({id:'muestra'}) + moduloIconos.estrella({id:'muestra'}) + moduloIconos.estrella({llena:false}) + '<span>Obtenidas / pendiente</span>';
+document.querySelector('#tamanos').innerHTML = moduloIconos.estrella({tam:28}) + moduloIconos.estrella({tam:56}) + '<span>28 / 56 px</span>';
+document.querySelector('#conteo').textContent = `${moduloIconos.nombres.length} iconos originales · Todos los nombres corresponden al contrato compartido. Datos de misión de esta página: demostración local.`;
+if (parametros.has('siniconos')) window.__modIconos = undefined;
+const resumenDemo = {planeta:'Marte',modo:'Rover · IA híbrida',estado:'EXITO',motivo_final:'Retorno seguro con las muestras científicas.',paso:40,ciencia:.91,frac_ciencia:.91,objetivos_muestreados:5,objetivos_totales:5,bateria_pct:67,violaciones:0,vetos:2,barrancos_evitados:3,replanificaciones:6,distancia_m:1240.5,logros_nuevos:[{iconoId:'probeta',nombre:'Primera muestra'},{iconoId:'escudo',nombre:'Retorno seguro'},{icono:'🏁',nombre:'Misión cumplida'}]};
+const momentosDemo = [{paso:12,titulo:'Primera muestra',texto:'Minerales hidratados identificados en el antiguo lecho.'},{paso:27,titulo:'Ruta asegurada',texto:'La IA híbrida evitó el barranco y replanificó el recorrido.'},{paso:40,titulo:'Retorno completado',texto:'Objetivos científicos asegurados con energía de reserva.'}];
+let pantallaDemo = null;
+function mostrarDemo(cantidad = 3) {
+  if (!pantallaDemo) pantallaDemo = __modFinal().crearPantallaFinal({contenedor:document.querySelector('#escena')});
+  const datos = {...resumenDemo};
+  if (cantidad === 2) datos.ciencia = datos.frac_ciencia = .72;
+  if (cantidad === 1) Object.assign(datos,{planeta:'Europa',modo:'Sonda',motivo_final:'Reconocimiento orbital completado.',ciencia:.32,frac_ciencia:.32,objetivos_muestreados:1,objetivos_totales:4,bateria_pct:54,logros_nuevos:[{iconoId:'satelite',nombre:'Primer reconocimiento'}]});
+  if (cantidad === 0) datos.estado = 'FRACASO';
+  pantallaDemo.mostrar(datos, momentosDemo);
+}
+if (parametros.get('vista') === 'final') {document.body.classList.add('final');document.querySelector('#catalogo').hidden=true;mostrarDemo(Number(parametros.get('estrellas') || 3));}
+// Chromium con reloj virtual puede no avanzar el compositor CSS: buscar el estado
+// terminado mediante Web Animations, solo en las capturas deterministas de la demo.
+if (parametros.has('captura')) setTimeout(() => {
+  for (const animacion of document.getAnimations()) {
+    if (animacion.effect.getComputedTiming().iterations === Infinity) {animacion.currentTime=2500;animacion.pause();}
+    else animacion.finish();
+  }
+},1200);
+if (parametros.has('auditar')) setTimeout(() => {
+  const limites = e => {const r=e.getBoundingClientRect();return {x:r.x,y:r.y,ancho:r.width,alto:r.height,visible:r.width>0&&r.height>0&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth};};
+  const panel=document.querySelector('.axf-panel');
+  const informe={ventana:[innerWidth,innerHeight],iconos:moduloIconos.nombres.length,fichas:[...document.querySelectorAll('.ficha')].map(limites),estrellas:[...document.querySelectorAll('.axf-star')].map(e=>({...limites(e),opacidad:getComputedStyle(e).opacity})),panel:panel?{...limites(panel),altoContenido:panel.scrollHeight,altoVisible:panel.clientHeight}:null,desbordeHorizontal:document.documentElement.scrollWidth>innerWidth};
+  const pre=document.createElement('pre');pre.id='auditoria';pre.hidden=true;pre.textContent=JSON.stringify(informe);document.body.append(pre);
+},1400);
+if (parametros.has('pruebas')) {const script=document.createElement('script');script.src='prueba_iconos_test.js';document.body.append(script);}
+</script>
+</body>
+</html>

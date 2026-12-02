@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARES-X · Prueba del modo defensa oral</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10151d;color:#e6e9ee;font:15px system-ui}header{padding:16px 22px;background:#19222d}h1{font-size:21px;margin:0 0 5px}p{margin:3px 0;color:#a7b7c7}#escena{position:relative;height:calc(100vh - 146px);min-height:520px;background:radial-gradient(ellipse at 50% 70%,#614532,#182335 65%,#0d1828);overflow:hidden}#objetivo{position:absolute;left:55%;top:45%;padding:18px 24px;border:1px solid #68d9ca;border-radius:12px;background:#162e39;color:#d8fff8;box-shadow:0 0 28px #68d9ca55}#bitacora{position:absolute;right:12px;top:12px;width:min(380px,42vw);max-height:60%;overflow:auto;background:#08111bd9;padding:12px;border:1px solid #43576b;border-radius:8px;font:12px ui-monospace,monospace;white-space:pre-wrap}footer{padding:8px 22px;color:#a8bfce}button{cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>Prueba · Modo defensa oral</h1><p>Contenedor y acciones simuladas. «Recorrer» ejecuta los 14 pasos y comprueba la bitácora.</p><button id="recorrer" type="button">Recorrer</button></header>
+<div id="escena"><div id="objetivo" class="ax-header ax-controles ax-derecha ax-labs ax-modal" data-demo="objetivo">Escena simulada · telemetría / IA / eventos</div><pre id="bitacora" aria-live="polite"></pre></div>
+<footer id="estado">Listo para probar.</footer>
+<script src="../ares_x/vista3d_defensa.js"></script>
+<script>
+(() => {
+  const bitacora=document.querySelector('#bitacora'),estado=document.querySelector('#estado');
+  const escribir=(nombre,...args)=>{bitacora.textContent+=nombre+(args.length?' '+JSON.stringify(args):'')+'\n';bitacora.scrollTop=bitacora.scrollHeight;};
+  const acciones={
+    elegirCuerpo:(...a)=>escribir('elegirCuerpo',...a), modo:(...a)=>escribir('modo',...a), iniciar:(...a)=>escribir('iniciar',...a),
+    paso:(...a)=>escribir('paso',...a), play:(...a)=>escribir('play',...a), evento:(...a)=>escribir('evento',...a),
+    abrirLab:(...a)=>escribir('abrirLab',...a), cerrarLab:(...a)=>escribir('cerrarLab',...a), camara:(...a)=>escribir('camara',...a),
+    pestana:(...a)=>escribir('pestana',...a), resaltar:(selector)=>{escribir('resaltar',selector);return document.querySelector(selector);}
+  };
+  const defensa=__modDefensa().crearDefensa({contenedor:document.querySelector('#escena'),acciones,alTerminar:()=>escribir('alTerminar'),esperaAccionMs:15,duracionAutoMs:450});
+  const pausa=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const esperarPaso=async()=>{for(let n=0;n<120&&defensa.activo;n++)await pausa(50);};
+  window.pruebaDefensa={defensa,bitacora,recorrer:async()=>{bitacora.textContent='';defensa.iniciar();await esperarPaso();for(let n=2;n<=14;n++){defensa.siguiente();await esperarPaso();}return bitacora.textContent;},paso:n=>defensa.irA(n),acciones};
+  document.querySelector('#recorrer').onclick=()=>{estado.textContent='Recorriendo…';void pruebaDefensa.recorrer().then(()=>{estado.textContent='Recorrido completo.';});};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')defensa.detener();});
+  window.addEventListener('error',e=>{estado.textContent='ERROR: '+e.message;});
+})();
+</script>
+</body>
+</html>

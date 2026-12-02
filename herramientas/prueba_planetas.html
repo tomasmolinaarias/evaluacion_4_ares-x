@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#0b1523;color:#cfe;font:12px system-ui;display:flex;flex-wrap:wrap;gap:10px;padding:14px}
+figure{margin:0;text-align:center;width:110px}img{width:96px;height:96px}.tex{width:100%;flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px}.tex canvas{width:256px;height:128px}
+</style></head><body><script>
+fetch('../ares_x/vista3d_planetas.js').then(r=>r.text()).then(src=>{
+  const P=new Function(src+'\nreturn __modPlanetas();')();
+  const t0=performance.now();
+  const nombres=['Mercurio','Venus','Tierra','Luna','Marte','Titán','Júpiter','Saturno','Urano','Neptuno','Ío','Europa','Ganímedes','Calisto','Encélado','Tritón','Plutón','Ceres'];
+  for(const n of nombres){const f=document.createElement('figure');const i=new Image();i.src=P.miniatura(n,96);f.append(i,document.createElement('br'),n);document.body.append(f);}
+  const tex=document.createElement('div');tex.className='tex';document.body.append(tex);
+  for(const n of ['Tierra','Júpiter','Plutón','Marte']){const c=P.texturaCanvas(n,512,256);tex.append(c);}
+  window.__ms=performance.now()-t0; window.__listo=true;
+}).catch(e=>{window.__error=String(e);});
+</script></body></html>

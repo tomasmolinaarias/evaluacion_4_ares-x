@@ -1,0 +1,54 @@
+{
+  "fase": "verde",
+  "cuerpos": [
+    {
+      "nombre": "Titan",
+      "instancias": 493,
+      "vertices": 17172,
+      "contactos": 11187,
+      "maxError": 2.593987176169321e-7,
+      "maxAltura": 0.10999999940395355,
+      "tipos": [
+        "duna lineal",
+        "guijarro de hielo"
+      ],
+      "ocultas": 2,
+      "liberados": {
+        "geometrias": 2,
+        "materiales": 2,
+        "texturas": 2,
+        "instancias": 2
+      },
+      "pixelesDetalle": 128433,
+      "gpu": {
+        "programasConAlturas": 1,
+        "tipos": [
+          {
+            "tipo": "duna lineal",
+            "cantidad": 437
+          },
+          {
+            "tipo": "guijarro de hielo",
+            "cantidad": 42
+          },
+          {
+            "tipo": "guijarro de orilla de metano",
+            "cantidad": 227
+          }
+        ]
+      }
+    }
+  ],
+  "errores": [],
+  "extra": {
+    "instanciasLimite": 3000,
+    "recursosCreadosYLiberados": 8,
+    "mapaMinimo": true,
+    "lava": {
+      "a": 0.215,
+      "b": 0.2685616196983007
+    },
+    "opacidad": 0.2
+  },
+  "ok": true
+}

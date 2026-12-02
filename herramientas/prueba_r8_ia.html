@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-X · prueba IA R8</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#07101a;color:#eef7ff;font:14px system-ui}canvas{display:block}.barra{position:fixed;z-index:5;top:12px;left:12px;display:flex;gap:8px;align-items:flex-start}.panel{background:#0b1724dc;border:1px solid #36516a;border-radius:9px;padding:9px;display:flex;gap:7px;flex-wrap:wrap;max-width:540px}.panel button{border:1px solid #4c6b83;background:#183048;color:white;padding:8px 11px;border-radius:6px;cursor:pointer}.panel button:hover{border-color:#68e0d0}.hud{position:fixed;right:14px;bottom:12px;color:#b6cad9;background:#0b1724b8;border-radius:6px;padding:6px 9px;font-size:11px}.leyenda{position:fixed;top:68px;left:12px;z-index:5}</style>
+<script src="../ares_x/vista3d_incertidumbre.js"></script><script src="../ares_x/vista3d_evolucion.js"></script>
+</head><body><div class="barra"><div class="panel"><button id="inc">Incertidumbre</button><button id="evo">Reproducir evolución</button><button id="ganadora">Ruta ganadora</button><button id="ocultar">Ocultar capas</button><span id="etiqueta"></span></div></div><div id="leyenda" class="leyenda"></div><div class="hud">Three.js r170 · terreno ondulado · n = 24</div>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const n=24, mitad=n/2;
+const alturaCont=(x,z)=>.36*Math.sin(x*.39)*Math.cos(z*.31)+.16*Math.sin((x+z)*.57);
+const escena=new THREE.Scene(); escena.background=new THREE.Color(0x09131d); escena.fog=new THREE.Fog(0x09131d,32,62);
+const camara=new THREE.PerspectiveCamera(48,innerWidth/innerHeight,.1,150); camara.position.set(17,20,23);
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,1.7)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; document.body.appendChild(renderer.domElement);
+const controles=new OrbitControls(camara,renderer.domElement); controles.target.set(0,0,0); controles.enableDamping=true;
+escena.add(new THREE.HemisphereLight(0xb9dcff,0x292116,2)); const sol=new THREE.DirectionalLight(0xffe4bb,2.4); sol.position.set(-8,18,7); escena.add(sol);
+const posiciones=[],indices=[]; for(let r=0;r<=n;r++)for(let c=0;c<=n;c++){const x=c-mitad,z=r-mitad;posiciones.push(x,alturaCont(x,z),z)}
+for(let r=0;r<n;r++)for(let c=0;c<n;c++){const a=r*(n+1)+c;indices.push(a,a+n+1,a+1,a+1,a+n+1,a+n+2)}
+const tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.Float32BufferAttribute(posiciones,3));tg.setIndex(indices);tg.computeVertexNormals();const tm=new THREE.MeshStandardMaterial({color:0x8c6b4f,roughness:1});const suelo=new THREE.Mesh(tg,tm);escena.add(suelo);
+const grid=new THREE.GridHelper(n, n,0x507469,0x314439);grid.position.y=-.015;grid.material.transparent=true;grid.material.opacity=.28;escena.add(grid);
+const datosInc={entropia:[],peligro:[],observada:''};for(let r=0;r<n;r++)for(let c=0;c<n;c++){const x=c-n/2,z=r-n/2, centro=Math.exp(-((x-2)**2+(z+1)**2)/26), borde=Math.max(0,Math.min(1,(Math.hypot(x,z)-8)/5));datosInc.entropia.push(Math.min(1,.13+.45*centro+.55*borde));datosInc.peligro.push(Math.max(0,Math.min(1,.88*Math.exp(-((x+5)**2+(z-4)**2)/7))));datosInc.observada+=(Math.hypot(x,z)<9?'1':'0');}
+function generacionesDemo(){const out=[];for(let g=0;g<12;g++){const candidatos=[];for(let k=0;k<5;k++){const rango=k, puntos=[];const ruido=(12-g)*(.16+k*.07);for(const [i,p] of [[0,[19,3]],[1,[15,7]],[2,[10,12]],[3,[7,17]],[4,[2,21]]]){const wobble=Math.sin((g+1)*(k+2)+i*1.7)*ruido;puntos.push([p[0]+wobble,p[1]-wobble*.55]);}candidatos.push({rango,fitness:100-g*5+k*3, factible:!(g<2&&k===4),puntos});}out.push({generacion:g,mejor:100-g*5,media:108-g*4.3,candidatos});}return out;}
+const manager=__modIncertidumbre(THREE).crearIncertidumbre(THREE,escena,{n,alturaCont,contenedor:document.getElementById('leyenda')});manager.actualizar(datosInc);
+const evolucion=__modEvolucion(THREE).crearEvolucion(THREE,escena,{n,alturaCont,contenedor:document.getElementById('etiqueta')});evolucion.cargar({generaciones:generacionesDemo(),seleccionada:11});manager.mostrar(true);evolucion.mostrar(false);
+document.getElementById('inc').onclick=()=>{manager.mostrar(true);evolucion.detener();evolucion.mostrar(false);};
+document.getElementById('evo').onclick=()=>{manager.mostrar(false);evolucion.mostrar(true);evolucion.reproducir();};
+document.getElementById('ganadora').onclick=()=>{manager.mostrar(false);evolucion.mostrar(true);evolucion.irA(11);};
+document.getElementById('ocultar').onclick=()=>manager.mostrar(false);
+const estado=new URLSearchParams(location.search).get('estado');if(estado==='incertidumbre'){manager.mostrar(true);evolucion.detener();evolucion.mostrar(false);}else if(estado==='mitad'){manager.mostrar(false);evolucion.mostrar(true);evolucion.irA(5);}else if(estado==='ganadora'){manager.mostrar(false);evolucion.mostrar(true);evolucion.irA(11);}
+let anterior=performance.now();function loop(now){const dt=Math.min(.05,(now-anterior)/1000);anterior=now;manager.animar(dt,now/1000);evolucion.animar(dt);controles.update();renderer.render(escena,camara);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('resize',()=>{camara.aspect=innerWidth/innerHeight;camara.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+</script></body></html>
