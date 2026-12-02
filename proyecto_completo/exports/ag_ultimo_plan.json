@@ -1,0 +1,879 @@
+{
+ "semilla": 7,
+ "generacion_seleccionada": 26,
+ "t_s": 0.14057049993425608,
+ "historia": [
+  {
+   "generacion": 0,
+   "mejor": 0.1457571325484766,
+   "media": -1.190222838856407,
+   "peor": -4.735735739696331,
+   "frac_factibles": 0.5
+  },
+  {
+   "generacion": 1,
+   "mejor": 0.1457571325484766,
+   "media": -0.5778978092573198,
+   "peor": -4.002955864832084,
+   "frac_factibles": 0.7666666666666667
+  },
+  {
+   "generacion": 2,
+   "mejor": 0.1842863409206688,
+   "media": -0.6306328377756891,
+   "peor": -4.765800356969547,
+   "frac_factibles": 0.7
+  },
+  {
+   "generacion": 3,
+   "mejor": 0.1842863409206688,
+   "media": -1.0198140346381954,
+   "peor": -4.663258578093414,
+   "frac_factibles": 0.5666666666666667
+  },
+  {
+   "generacion": 4,
+   "mejor": 0.1842863409206688,
+   "media": -0.7658895013697934,
+   "peor": -4.550049865331661,
+   "frac_factibles": 0.5666666666666667
+  },
+  {
+   "generacion": 5,
+   "mejor": 0.1842863409206688,
+   "media": -0.6291950033272565,
+   "peor": -4.5377105544445335,
+   "frac_factibles": 0.6666666666666666
+  },
+  {
+   "generacion": 6,
+   "mejor": 0.1842863409206688,
+   "media": -0.5630075349048423,
+   "peor": -3.7347474667236082,
+   "frac_factibles": 0.7666666666666667
+  },
+  {
+   "generacion": 7,
+   "mejor": 0.1842863409206688,
+   "media": -0.8253743081391504,
+   "peor": -4.46348437934062,
+   "frac_factibles": 0.5333333333333333
+  },
+  {
+   "generacion": 8,
+   "mejor": 0.1842863409206688,
+   "media": -0.8772515427394626,
+   "peor": -4.394418527976135,
+   "frac_factibles": 0.5
+  },
+  {
+   "generacion": 9,
+   "mejor": 0.1842863409206688,
+   "media": -0.5951329739103282,
+   "peor": -4.332159250577504,
+   "frac_factibles": 0.6666666666666666
+  },
+  {
+   "generacion": 10,
+   "mejor": 0.1842863409206688,
+   "media": -0.7273185171190747,
+   "peor": -3.7476036397803467,
+   "frac_factibles": 0.6
+  },
+  {
+   "generacion": 11,
+   "mejor": 0.1900242382429543,
+   "media": -0.6524258031495775,
+   "peor": -3.30075041914528,
+   "frac_factibles": 0.6666666666666666
+  },
+  {
+   "generacion": 12,
+   "mejor": 0.1900242382429543,
+   "media": -0.5336865531357723,
+   "peor": -3.2587463574699576,
+   "frac_factibles": 0.7333333333333333
+  },
+  {
+   "generacion": 13,
+   "mejor": 0.1900242382429543,
+   "media": -0.8887258615700144,
+   "peor": -3.710199689106883,
+   "frac_factibles": 0.6
+  },
+  {
+   "generacion": 14,
+   "mejor": 0.1900242382429543,
+   "media": -1.0587513340720387,
+   "peor": -5.3822962216674055,
+   "frac_factibles": 0.6333333333333333
+  },
+  {
+   "generacion": 15,
+   "mejor": 0.1900242382429543,
+   "media": -0.6700661049186366,
+   "peor": -3.2758628192847152,
+   "frac_factibles": 0.7333333333333333
+  },
+  {
+   "generacion": 16,
+   "mejor": 0.1900242382429543,
+   "media": -0.6957625769198403,
+   "peor": -4.726932173120553,
+   "frac_factibles": 0.5333333333333333
+  },
+  {
+   "generacion": 17,
+   "mejor": 0.1900242382429543,
+   "media": -0.9117166419233497,
+   "peor": -4.499934892671154,
+   "frac_factibles": 0.5666666666666667
+  },
+  {
+   "generacion": 18,
+   "mejor": 0.1900242382429543,
+   "media": -0.6355150081355256,
+   "peor": -3.1159887388181957,
+   "frac_factibles": 0.6
+  },
+  {
+   "generacion": 19,
+   "mejor": 0.1900242382429543,
+   "media": -0.6175291607662501,
+   "peor": -3.9192929680323436,
+   "frac_factibles": 0.6333333333333333
+  },
+  {
+   "generacion": 20,
+   "mejor": 0.1900242382429543,
+   "media": -0.6867494022548872,
+   "peor": -3.0954698506580027,
+   "frac_factibles": 0.5666666666666667
+  },
+  {
+   "generacion": 21,
+   "mejor": 0.1900242382429543,
+   "media": -0.5796179019731369,
+   "peor": -3.2659127892095947,
+   "frac_factibles": 0.7666666666666667
+  },
+  {
+   "generacion": 22,
+   "mejor": 0.1900242382429543,
+   "media": -0.7343727207557887,
+   "peor": -4.51761436866869,
+   "frac_factibles": 0.7333333333333333
+  },
+  {
+   "generacion": 23,
+   "mejor": 0.1900242382429543,
+   "media": -0.4586105965828914,
+   "peor": -3.599620929214278,
+   "frac_factibles": 0.7666666666666667
+  },
+  {
+   "generacion": 24,
+   "mejor": 0.1900242382429543,
+   "media": -0.7990610288021114,
+   "peor": -4.374317008057071,
+   "frac_factibles": 0.5
+  },
+  {
+   "generacion": 25,
+   "mejor": 0.1900242382429543,
+   "media": -0.7113273028691457,
+   "peor": -3.701418558701907,
+   "frac_factibles": 0.5666666666666667
+  },
+  {
+   "generacion": 26,
+   "mejor": 0.20255598723590956,
+   "media": -0.7975131231726719,
+   "peor": -3.580117982891331,
+   "frac_factibles": 0.5
+  },
+  {
+   "generacion": 27,
+   "mejor": 0.20255598723590956,
+   "media": -0.8835236889856006,
+   "peor": -6.447174366862198,
+   "frac_factibles": 0.6666666666666666
+  },
+  {
+   "generacion": 28,
+   "mejor": 0.20255598723590956,
+   "media": -0.6421288606740263,
+   "peor": -4.445710231316934,
+   "frac_factibles": 0.7333333333333333
+  },
+  {
+   "generacion": 29,
+   "mejor": 0.20255598723590956,
+   "media": -0.21533823981912448,
+   "peor": -1.2788751986935203,
+   "frac_factibles": 0.8333333333333334
+  },
+  {
+   "generacion": 30,
+   "mejor": 0.20255598723590956,
+   "media": -0.5311061489070831,
+   "peor": -3.91962382389424,
+   "frac_factibles": 0.7333333333333333
+  }
+ ],
+ "candidatos_generacion_seleccionada": [
+  {
+   "ciencia": 24.730450813105218,
+   "ciencia_normalizada": 0.6733955292880931,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 275.4155561659094,
+   "energia_normalizada": 0.9794327166168362,
+   "energia_muestreo_wh": 49.37809551762114,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 12153.419163334464,
+   "tiempo_normalizado": 0.4692439831403268,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T6",
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T6": 0.7254337047206878,
+    "T5": 0.7695895402393655,
+    "S7": 0.6754424920782387
+   },
+   "instrumentos": [
+    "espectrometro",
+    "microscopio",
+    "radar_subsuelo"
+   ],
+   "fitness": 0.20255598723590956,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.7695895402393655,
+     0.7254337047206878,
+     0.6754424920782387
+    ],
+    "instr": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "rango": 1
+  },
+  {
+   "ciencia": 24.214121712037453,
+   "ciencia_normalizada": 0.6593361936565678,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 273.6474811815354,
+   "energia_normalizada": 0.9731450888980718,
+   "energia_muestreo_wh": 47.61002053324715,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 12083.47333977681,
+   "tiempo_normalizado": 0.46654337219215486,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T6",
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T6": 0.8074734686809797,
+    "T5": 0.7300977344100494,
+    "S7": 0.5551769522165378
+   },
+   "instrumentos": [
+    "espectrometro",
+    "microscopio",
+    "radar_subsuelo"
+   ],
+   "fitness": 0.1900242382429543,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.7300977344100494,
+     0.8074734686809797,
+     0.5551769522165378
+    ],
+    "instr": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "rango": 2
+  },
+  {
+   "ciencia": 24.007303655874544,
+   "ciencia_normalizada": 0.6537046604730985,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 274.1285690847171,
+   "energia_normalizada": 0.974855933552253,
+   "energia_muestreo_wh": 48.09110843642891,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 12022.399898643622,
+   "tiempo_normalizado": 0.4641853242719545,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T6",
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T6": 0.7823310700049795,
+    "T5": 0.637179929463934,
+    "S7": 0.6053777768017777
+   },
+   "instrumentos": [
+    "espectrometro",
+    "taladro"
+   ],
+   "fitness": 0.1842863409206688,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.637179929463934,
+     0.7823310700049795,
+     0.6053777768017777
+    ],
+    "instr": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "rango": 3
+  }
+ ],
+ "candidatos_generacion_0": [
+  {
+   "ciencia": 23.000608085797747,
+   "ciencia_normalizada": 0.626292936304908,
+   "riesgo": 12.592823883213658,
+   "riesgo_normalizado": 0.44400338069295714,
+   "energia_wh": 275.9009203832526,
+   "energia_normalizada": 0.9811587686981307,
+   "energia_muestreo_wh": 40.94999999999999,
+   "distancia_celdas": 53.0,
+   "distancia_normalizada": 1.0392156862745099,
+   "tiempo_s": 12220.0,
+   "tiempo_normalizado": 0.4718146718146718,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "S7",
+    "T5",
+    "T6"
+   ],
+   "dwell": {
+    "S7": 0.6,
+    "T5": 0.6,
+    "T6": 0.6
+   },
+   "instrumentos": [
+    "espectrometro",
+    "microscopio",
+    "radar_subsuelo"
+   ],
+   "fitness": 0.1457571325484766,
+   "genes": {
+    "perm": [
+     2,
+     0,
+     1
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "instr": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "rango": 1
+  },
+  {
+   "ciencia": 18.610217312542666,
+   "ciencia_normalizada": 0.5067451957125301,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 264.92802153774244,
+   "energia_normalizada": 0.942136949179172,
+   "energia_muestreo_wh": 38.89056088945421,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 12387.5940500318,
+   "tiempo_normalizado": 0.4782854845572123,
+   "masa_kg": 5.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T5",
+    "T6",
+    "S7"
+   ],
+   "dwell": {
+    "T5": 0.9506730294916912,
+    "T6": 0.6307171039017958,
+    "S7": 0.8492699221974007
+   },
+   "instrumentos": [
+    "microscopio",
+    "camara_multiespectral"
+   ],
+   "fitness": 0.04246065700619081,
+   "genes": {
+    "perm": [
+     0,
+     1,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.9506730294916912,
+     0.6307171039017958,
+     0.8492699221974007
+    ],
+    "instr": [
+     false,
+     false,
+     true,
+     false,
+     true
+    ]
+   },
+   "rango": 2
+  },
+  {
+   "ciencia": 15.6142803119419,
+   "ciencia_normalizada": 0.4251676054987583,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 251.81134667131843,
+   "energia_normalizada": 0.8954914340301928,
+   "energia_muestreo_wh": 25.773886023030197,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 11359.824871036359,
+   "tiempo_normalizado": 0.4386032768739907,
+   "masa_kg": 8.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T6",
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T6": 0.4584290770065653,
+    "T5": 0.510105440888583,
+    "S7": 0.3201597832563615
+   },
+   "instrumentos": [
+    "taladro"
+   ],
+   "fitness": -0.025819609409462943,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.510105440888583,
+     0.4584290770065653,
+     0.3201597832563615
+    ],
+    "instr": [
+     false,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "rango": 3
+  }
+ ],
+ "candidatos_generacion_5": [
+  {
+   "ciencia": 24.007303655874544,
+   "ciencia_normalizada": 0.6537046604730985,
+   "riesgo": 12.103823883213654,
+   "riesgo_normalizado": 0.42676200138261217,
+   "energia_wh": 274.1285690847171,
+   "energia_normalizada": 0.974855933552253,
+   "energia_muestreo_wh": 48.09110843642891,
+   "distancia_celdas": 51.0,
+   "distancia_normalizada": 1.0,
+   "tiempo_s": 12022.399898643622,
+   "tiempo_normalizado": 0.4641853242719545,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T6",
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T6": 0.7823310700049795,
+    "T5": 0.637179929463934,
+    "S7": 0.6053777768017777
+   },
+   "instrumentos": [
+    "espectrometro",
+    "taladro"
+   ],
+   "fitness": 0.1842863409206688,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.637179929463934,
+     0.7823310700049795,
+     0.6053777768017777
+    ],
+    "instr": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "rango": 1
+  },
+  {
+   "ciencia": 23.000608085797747,
+   "ciencia_normalizada": 0.626292936304908,
+   "riesgo": 12.592823883213658,
+   "riesgo_normalizado": 0.44400338069295714,
+   "energia_wh": 275.9009203832526,
+   "energia_normalizada": 0.9811587686981307,
+   "energia_muestreo_wh": 40.94999999999999,
+   "distancia_celdas": 53.0,
+   "distancia_normalizada": 1.0392156862745099,
+   "tiempo_s": 12220.0,
+   "tiempo_normalizado": 0.4718146718146718,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "S7",
+    "T5",
+    "T6"
+   ],
+   "dwell": {
+    "S7": 0.6,
+    "T5": 0.6,
+    "T6": 0.6
+   },
+   "instrumentos": [
+    "espectrometro",
+    "microscopio",
+    "radar_subsuelo"
+   ],
+   "fitness": 0.1457571325484766,
+   "genes": {
+    "perm": [
+     2,
+     0,
+     1
+    ],
+    "mask": [
+     true,
+     true,
+     true
+    ],
+    "dwell": [
+     0.6,
+     0.6,
+     0.6
+    ],
+    "instr": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   "rango": 2
+  },
+  {
+   "ciencia": 15.963325610437625,
+   "ciencia_normalizada": 0.4346719022583424,
+   "riesgo": 11.125823883213656,
+   "riesgo_normalizado": 0.3922792427619226,
+   "energia_wh": 238.92974741973248,
+   "energia_normalizada": 0.8496818947108161,
+   "energia_muestreo_wh": 30.719206241372895,
+   "distancia_celdas": 47.0,
+   "distancia_normalizada": 0.9215686274509803,
+   "tiempo_s": 10564.096236515183,
+   "tiempo_normalizado": 0.4078801635720148,
+   "masa_kg": 12.0,
+   "penalizacion": 0.0,
+   "factible": true,
+   "orden": [
+    "T5",
+    "S7"
+   ],
+   "dwell": {
+    "T5": 0.745101720835394,
+    "S7": 0.5483385419592542
+   },
+   "instrumentos": [
+    "espectrometro",
+    "taladro"
+   ],
+   "fitness": 0.014106871385302859,
+   "genes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     false,
+     true
+    ],
+    "dwell": [
+     0.745101720835394,
+     0.7544837337487723,
+     0.5483385419592542
+    ],
+    "instr": [
+     true,
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "rango": 3
+  }
+ ],
+ "operaciones_generacion_5": {
+  "torneo": {
+   "indices": [
+    25,
+    9,
+    29
+   ],
+   "fitness": [
+    -2.05035649708249,
+    -0.11447500674745822,
+    -4.550049865331661
+   ],
+   "ganador": 9
+  },
+  "cruce": {
+   "padre1": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     false,
+     true
+    ],
+    "dwell": [
+     0.6343314566979474,
+     0.49325186941969723,
+     0.4699421216057204
+    ],
+    "instr": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "padre2": {
+    "perm": [
+     2,
+     0,
+     1
+    ],
+    "mask": [
+     false,
+     false,
+     true
+    ],
+    "dwell": [
+     0.5973376161893671,
+     0.6836852791976371,
+     0.5094003073368583
+    ],
+    "instr": [
+     false,
+     false,
+     false,
+     true,
+     true
+    ]
+   },
+   "hijo": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     false,
+     true
+    ],
+    "dwell": [
+     0.6004447604592096,
+     0.6221483379800072,
+     0.49279343309231416
+    ],
+    "instr": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "mutacion": {
+   "antes": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     true,
+     false,
+     true
+    ],
+    "dwell": [
+     0.6004447604592096,
+     0.6221483379800072,
+     0.49279343309231416
+    ],
+    "instr": [
+     true,
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "despues": {
+    "perm": [
+     1,
+     0,
+     2
+    ],
+    "mask": [
+     false,
+     false,
+     true
+    ],
+    "dwell": [
+     0.609657297868455,
+     0.6221483379800072,
+     0.49279343309231416
+    ],
+    "instr": [
+     false,
+     true,
+     false,
+     false,
+     true
+    ]
+   },
+   "tipo": [
+    "bitflip",
+    "bitflip",
+    "gauss"
+   ]
+  }
+ }
+}

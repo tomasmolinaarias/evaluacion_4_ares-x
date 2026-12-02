@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#888}</style></head><body>
+<script type="module">
+// Estudio del robot: fondo neutro, luz de estudio, ?vista=frente|lado|tres4&estado=EXITO&muestreo=1
+import * as THREE from "https://esm.sh/three@0.170.0";
+const q = new URLSearchParams(location.search);
+const src = await (await fetch("../ares_x/vista3d_rover.js")).text();
+const mod = new Function("THREE", src + "\nreturn {crearRover, crearSonda, crearRoverOruga, crearNave};")(THREE);
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true;
+r.toneMapping = THREE.ACESFilmicToneMapping; document.body.appendChild(r.domElement);
+const e = new THREE.Scene(); e.background = new THREE.Color("#9aa3ad");
+e.add(new THREE.HemisphereLight(0xffffff, 0x444444, 1.2));
+const d = new THREE.DirectionalLight(0xffffff, 2.5); d.position.set(3, 5, 4); d.castShadow = true; e.add(d);
+const piso = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: "#c08060" }));
+piso.rotation.x = -Math.PI / 2; piso.receiveShadow = true; e.add(piso);
+const robot = (mod[q.get("modelo") || "crearRoverOruga"])(THREE); e.add(robot);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.01, 50);
+const v = { frente: [0, 0.55, 2.2], lado: [2.2, 0.55, 0], tres4: [1.5, 0.9, 1.7], atras: [0, 0.6, -2.2] }[q.get("vista") || "tres4"];
+const alto = ({crearSonda: 2.2, crearNave: 3.4})[q.get("modelo")] || 1; cam.position.set(v[0]*alto, v[1]*alto+ (alto>1?0.4:0), v[2]*alto); cam.lookAt(0, 0.35*alto, 0);
+let t0 = performance.now(), u = t0;
+function f(a) { requestAnimationFrame(f); const dt = Math.min((a - u) / 1000, .05); u = a;
+  robot.userData.animar?.(dt, (a - t0) / 1000, { moviendo: q.get("mover") === "1", velocidad: .6, muestreando: q.get("muestreo") === "1", noche: 0, estado: q.get("estado") || "EXPLORACION" });
+  r.render(e, cam); }
+requestAnimationFrame(f); window.__listo = true;
+</script></body></html>

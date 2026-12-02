@@ -1,0 +1,92 @@
+[
+  {
+    "cuerpo": "Marte",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 597151,
+    "rgb_central": [
+      123.25,
+      46.69,
+      25.82
+    ],
+    "desviacion_central": 45.57,
+    "negro_fraccion": 0.0004
+  },
+  {
+    "cuerpo": "Titan",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 478688,
+    "rgb_central": [
+      85.66,
+      55.89,
+      25.96
+    ],
+    "desviacion_central": 29.08,
+    "negro_fraccion": 0.0
+  },
+  {
+    "cuerpo": "Europa",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 564480,
+    "rgb_central": [
+      129.25,
+      124.59,
+      118.31
+    ],
+    "desviacion_central": 39.1,
+    "negro_fraccion": 0.1271
+  },
+  {
+    "cuerpo": "Io",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 618568,
+    "rgb_central": [
+      115.9,
+      80.45,
+      23.16
+    ],
+    "desviacion_central": 44.62,
+    "negro_fraccion": 0.0756
+  },
+  {
+    "cuerpo": "Pluton",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 530812,
+    "rgb_central": [
+      90.19,
+      67.29,
+      52.75
+    ],
+    "desviacion_central": 29.59,
+    "negro_fraccion": 0.0589
+  },
+  {
+    "cuerpo": "Luna",
+    "resolucion": [
+      1280,
+      900
+    ],
+    "bytes": 557066,
+    "rgb_central": [
+      88.66,
+      82.93,
+      75.35
+    ],
+    "desviacion_central": 23.9,
+    "negro_fraccion": 0.1315
+  }
+]

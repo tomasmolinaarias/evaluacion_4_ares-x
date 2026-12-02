@@ -1,0 +1,52 @@
+[
+  {
+    "cuerpo": "Marte",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "pixeles_cambiados": 392260,
+    "fraccion_cambiada": 0.46921052631578947,
+    "delta_medio": 5.722316985645933
+  },
+  {
+    "cuerpo": "Europa",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "pixeles_cambiados": 246,
+    "fraccion_cambiada": 0.00029425837320574163,
+    "delta_medio": 0.00604665071770335
+  },
+  {
+    "cuerpo": "Jupiter",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "pixeles_cambiados": 833666,
+    "fraccion_cambiada": 0.9972081339712918,
+    "delta_medio": 35.0978014354067
+  },
+  {
+    "cuerpo": "Marte_cerca",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "pixeles_cambiados": 200730,
+    "fraccion_cambiada": 0.24010765550239235,
+    "delta_medio": 2.8406555023923445
+  },
+  {
+    "cuerpo": "Jupiter_cerca",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "pixeles_cambiados": 800891,
+    "fraccion_cambiada": 0.9580035885167464,
+    "delta_medio": 23.909425837320573
+  }
+]

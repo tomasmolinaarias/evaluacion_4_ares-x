@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba · Mapa 3D ARES-X</title>
+<style>
+  *{box-sizing:border-box}html,body{margin:0;min-height:100%;font:14px system-ui,sans-serif;background:#050b11;color:#e3f4f2}
+  main{max-width:1080px;margin:28px auto;padding:0 18px}h1{font-size:18px;font-weight:650;color:#bffcf3;margin:0 0 12px}
+  #escena{height:min(680px,78vh);min-height:420px;position:relative;overflow:hidden;border:1px solid #24464a;border-radius:12px;background:radial-gradient(ellipse at 50% 45%,#172a30,#070d14 72%)}
+  #decoracion{position:absolute;inset:0;background:radial-gradient(circle at 20% 20%,#ffffff14 0 1px,transparent 2px),radial-gradient(circle at 76% 62%,#ffffff12 0 1px,transparent 2px);background-size:83px 71px,119px 101px;pointer-events:none}
+  #estado{position:absolute;left:18px;top:18px;color:#b7c7c5;font-size:12px;line-height:1.6;pointer-events:none}#estado b{color:#68d9ca}
+</style></head>
+<body><main><h1>ARES-X · comprobación visual del minimapa</h1><div id="escena"><div id="decoracion"></div><div id="estado"><b>SIMULACIÓN EN VIVO</b><br>Terreno de Titán · vista cenital holográfica</div></div></main>
+<script type="module">
+  import * as THREE from 'https://esm.sh/three@0.170.0';
+  const [fuente,mundo]=await Promise.all([fetch('../ares_x/vista3d_maqueta.js').then(r=>r.text()),fetch('./prueba_mundo_Titan.json').then(r=>r.json())]);
+  const {crearMaqueta}=new Function('THREE',fuente+';return __modMaqueta(THREE);')(THREE);
+  const mapa=crearMaqueta(THREE,document.querySelector('#escena'));
+  mapa.mundo(mundo);
+  const n=mundo.n, observada=Array.from({length:n*n},(_,i)=>((i*19+i%7)%11<7?'1':'0')).join('');
+  mapa.estado({pos:[5,7],objetivos:[{pos:[9,13],muestreado:false,tipo:'muestra'},{pos:[15,6],muestreado:true,tipo:'muestra'},{pos:[18,18],muestreado:false,tipo:'muestra'}],observada,ruta_plan:[[5,7],[6,8],[7,9],[8,10],[9,11],[9,13]]},-.38);
+  window.addEventListener('beforeunload',()=>mapa.dispose());
+</script></body></html>

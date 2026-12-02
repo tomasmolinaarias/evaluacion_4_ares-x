@@ -1,0 +1,994 @@
+{
+ "CA01": {
+  "pasos": 10,
+  "pos": [
+   2,
+   9
+  ],
+  "bateria_pct": 94.6,
+  "ciencia": 3.91,
+  "final": "EXITO",
+  "muestreados": 6,
+  "pasos_totales": 63,
+  "violaciones": 0
+ },
+ "registro_ejemplo": {
+  "paso": 1,
+  "estado": "EXPLORACION",
+  "pos": [
+   1,
+   2
+  ],
+  "destino": [
+   1,
+   2
+  ],
+  "accion": "mover",
+  "codigo": "AVANZAR_PLAN",
+  "velocidad": 0.8697,
+  "bateria_wh": 498.337,
+  "vetos": [],
+  "plan_orden": [
+   "T2",
+   "T3",
+   "T1",
+   "T4",
+   "T5",
+   "T6"
+  ],
+  "plan_fitness": 0.28695305914665836,
+  "sensores": {
+   "camara_ok": true,
+   "lidar_ok": true,
+   "imu_ok": true,
+   "bateria_ok": true,
+   "comunicaciones_ok": true,
+   "imu_inclinacion_deg": 4.74153508256482
+  }
+ },
+ "registro_rna": {
+  "probs": [
+   0.9999,
+   0.0,
+   0.0001,
+   0.0,
+   0.0
+  ],
+  "pred": 0,
+  "confianza": 0.9999122695455522,
+  "entropia": 0.00059056750179881,
+  "riesgo": 0.05003655956035818,
+  "camara_ok": true,
+  "lidar_ok": true,
+  "entrada": [
+   -0.5048,
+   0.2242,
+   0.358,
+   0.2016,
+   0.7618,
+   0.5149,
+   0.221
+  ],
+  "pred_nombre": "seguro"
+ },
+ "registro_difuso": {
+  "entradas": {
+   "distancia": 15.375145852951896,
+   "bateria": 99.74719015532392,
+   "inclinacion": 4.74153508256482,
+   "temperatura": 19.329612164128378,
+   "riesgo": 0.050015034640386674,
+   "incertidumbre": 0.0002618651917395605
+  },
+  "membresias": {
+   "distancia": {
+    "cerca": 0.0,
+    "media": 0.0,
+    "lejos": 1.0
+   },
+   "bateria": {
+    "critica": 0.0,
+    "baja": 0.0,
+    "media": 0.0,
+    "alta": 1.0
+   },
+   "inclinacion": {
+    "plana": 1.0,
+    "media": 0.0,
+    "fuerte": 0.0
+   },
+   "temperatura": {
+    "fria": 0.0,
+    "normal": 1.0,
+    "caliente": 0.0
+   },
+   "riesgo": {
+    "bajo": 1.0,
+    "medio": 0.0,
+    "alto": 0.0
+   },
+   "incertidumbre": {
+    "baja": 1.0,
+    "media": 0.0,
+    "alta": 0.0
+   }
+  },
+  "reglas_activadas": [
+   {
+    "id": "R1",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "rapida"
+    },
+    "descripcion": "Malla base riesgo bajo × incertidumbre baja: velocidad rapida; cubre todo el espacio de entradas válidas para que siempre exista una orden de velocidad; con riesgo medio/alto la cautela sigue al riesgo."
+   },
+   {
+    "id": "R14",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "rapida"
+    },
+    "descripcion": "Batería alta, inclinación plana, distancia lejos y riesgo bajo: velocidad rápida al estar despejado el trayecto."
+   },
+   {
+    "id": "R19",
+    "grado": 1.0,
+    "consecuentes": {
+     "retorno": "baja"
+    },
+    "descripcion": "Batería alta: retorno baja porque queda autonomía suficiente para continuar."
+   },
+   {
+    "id": "R20",
+    "grado": 1.0,
+    "consecuentes": {
+     "cautela": "baja"
+    },
+    "descripcion": "Riesgo bajo con electrónica a temperatura normal: cautela baja."
+   }
+  ],
+  "salidas": {
+   "velocidad": 0.8696534653465348,
+   "cautela": 0.15425619834710746,
+   "retorno": 0.15425619834710746
+  },
+  "sin_reglas": []
+ },
+ "registro_tel": {
+  "proximidad_m": {
+   "valor": 15.375145852951896,
+   "unidad": "m",
+   "valido": true
+  },
+  "inclinacion_deg": {
+   "valor": 4.74153508256482,
+   "unidad": "°",
+   "valido": true
+  },
+  "vibracion_ms2": {
+   "valor": 0.12566235278358723,
+   "unidad": "m/s²",
+   "valido": true
+  },
+  "temp_ext_c": {
+   "valor": -19.073369400534634,
+   "unidad": "°C",
+   "valido": true
+  },
+  "radiacion_msv_h": {
+   "valor": 0.031304081795492544,
+   "unidad": "mSv/h",
+   "valido": true
+  }
+ },
+ "explicacion": "Paso 1 [EXPLORACION] AVANZAR_PLAN: mover | a (1, 2) hacia T2 con v=0.87·vmax | RNA: destino 'seguro' conf 1.00, riesgo 0.05 | difuso: R1(1.00), R14(1.00), R19(1.00) → vel 0.87, cautela 0.15, retorno 0.15 | plan#1 ['T2', 'T3', 'T1', 'T4', 'T5', 'T6']",
+ "columnas_csv": [
+  "paso",
+  "estado",
+  "fila",
+  "col",
+  "accion",
+  "codigo",
+  "es_noche",
+  "temp_int_c",
+  "mecanico_pct",
+  "proximidad_m",
+  "vibracion_ms2",
+  "temp_ext_c",
+  "destino",
+  "meta",
+  "velocidad",
+  "bateria_wh",
+  "bateria_pct_medida",
+  "camara_ok",
+  "lidar_ok",
+  "imu_ok",
+  "bateria_sensor_ok",
+  "comunicaciones_ok",
+  "rna_pred",
+  "rna_confianza",
+  "rna_riesgo",
+  "rna_p_precipicio",
+  "difuso_vel",
+  "difuso_retorno",
+  "difuso_cautela",
+  "difuso_distancia_m",
+  "difuso_reglas",
+  "difuso_sin_reglas",
+  "plan_id",
+  "plan_orden",
+  "plan_fitness",
+  "motivos",
+  "vetos",
+  "eventos",
+  "ciencia",
+  "energia_paso_wh",
+  "carga_paso_wh",
+  "t_decision_ms",
+  "explicacion"
+ ],
+ "reimport": {
+  "filas_csv": 63,
+  "columnas": 43,
+  "registros_json": 63,
+  "semilla_json": 7,
+  "claves_json": [
+   "meta",
+   "eventos",
+   "planes",
+   "pasos"
+  ]
+ },
+ "CA02": {
+  "celda": [
+   2,
+   2
+  ],
+  "acciones": [
+   "esperar",
+   "mover",
+   "mover",
+   "mover",
+   "mover"
+  ],
+  "vetos": [
+   [
+    "S3_BARRANCO_EN_RUTA"
+   ],
+   [],
+   [],
+   [],
+   []
+  ],
+  "destinos": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ]
+  ],
+  "motivos": [
+   [
+    "BARRANCO/OBSTÁCULO en la ruta planificada: zona prohibida y replanificación"
+   ],
+   [],
+   []
+  ],
+  "pos_final": [
+   2,
+   5
+  ],
+  "entro": false
+ },
+ "CA03": {
+  "primeras": [
+   "recargar",
+   "recargar",
+   "recargar",
+   "recargar",
+   "recargar"
+  ],
+  "final": "EXITO",
+  "muestreados": 6,
+  "violaciones": 0
+ },
+ "B_1pct": {
+  "estado": "ABORTADA",
+  "motivo": "REFUGIO_INALCANZABLE con la energía actual: requiere ≈179.4 Wh, dispone 0.0 Wh; generación media 0.0 W ≤ consumo en hibernación 13.3 W",
+  "motivos": [
+   "REFUGIO_INALCANZABLE con la energía actual: requiere ≈179.4 Wh, dispone 0.0 Wh",
+   "SIN ALTERNATIVA SEGURA: no hay recarga neta posible"
+  ]
+ },
+ "B_0pct": {
+  "accion": "modo_seguro",
+  "bateria": 0.0,
+  "estado": "FRACASO",
+  "motivo": "batería 0 %"
+ },
+ "CA04": {
+  "gen_sel": 0,
+  "historia0": {
+   "generacion": 0,
+   "mejor": 0.28695305914665836,
+   "media": -0.989278726360569,
+   "peor": -4.785112539184741,
+   "frac_factibles": 0.46875
+  },
+  "historia5": {
+   "generacion": 5,
+   "mejor": 0.28695305914665836,
+   "media": -0.5528370432899435,
+   "peor": -3.106617046776208,
+   "frac_factibles": 0.6333333333333333
+  },
+  "historia_fin": {
+   "generacion": 30,
+   "mejor": 0.28695305914665836,
+   "media": -0.07847627330377487,
+   "peor": -2.8222963027891357,
+   "frac_factibles": 0.8666666666666667
+  },
+  "n_hist": 31,
+  "candidatos": [
+   {
+    "orden": [
+     "T2",
+     "T3",
+     "T1",
+     "T4",
+     "T5",
+     "T6"
+    ],
+    "ciencia": 34.02336376476413,
+    "distancia_celdas": 56.0,
+    "energia_wh": 330.16499365024754,
+    "riesgo": 13.30305809061739,
+    "tiempo_s": 14440.0,
+    "fitness": 0.28695305914665836,
+    "factible": true,
+    "penalizacion": 0.0,
+    "ciencia_normalizada": 0.6262929363049079,
+    "distancia_normalizada": 0.9032258064516129,
+    "energia_normalizada": 0.7768588085888177,
+    "riesgo_normalizado": 0.22589132864869285,
+    "tiempo_normalizado": 0.25878136200716845,
+    "instrumentos": [
+     "espectrometro",
+     "microscopio",
+     "radar_subsuelo"
+    ],
+    "dwell": {
+     "T2": 0.6,
+     "T3": 0.6,
+     "T1": 0.6,
+     "T4": 0.6,
+     "T5": 0.6,
+     "T6": 0.6
+    },
+    "masa_kg": 12.0
+   },
+   {
+    "orden": [
+     "T2",
+     "T3",
+     "T1",
+     "T4",
+     "T5"
+    ],
+    "ciencia": 30.07169149736921,
+    "distancia_celdas": 56.0,
+    "energia_wh": 316.8266638340529,
+    "riesgo": 13.30305809061739,
+    "tiempo_s": 13912.329809469222,
+    "fitness": 0.22143424466445769,
+    "factible": true,
+    "penalizacion": 0.0,
+    "ciencia_normalizada": 0.55355161522999,
+    "distancia_normalizada": 0.9032258064516129,
+    "energia_normalizada": 0.745474503138948,
+    "riesgo_normalizado": 0.22589132864869285,
+    "tiempo_normalizado": 0.24932490697973517,
+    "instrumentos": [
+     "espectrometro",
+     "microscopio",
+     "radar_subsuelo"
+    ],
+    "dwell": {
+     "T2": 0.6547694723221997,
+     "T3": 0.6162300978027919,
+     "T1": 0.6060107189293265,
+     "T4": 0.6044622626594782,
+     "T5": 0.5322272365853384
+    },
+    "masa_kg": 12.0
+   },
+   {
+    "orden": [
+     "T2",
+     "T3",
+     "T1",
+     "T5",
+     "T4"
+    ],
+    "ciencia": 29.089807111347028,
+    "distancia_celdas": 62.0,
+    "energia_wh": 341.0806350115405,
+    "riesgo": 14.38111618123478,
+    "tiempo_s": 15470.806429196866,
+    "fitness": 0.17398419981718344,
+    "factible": true,
+    "penalizacion": 0.0,
+    "ciencia_normalizada": 0.5354773513363464,
+    "distancia_normalizada": 1.0,
+    "energia_normalizada": 0.8025426706153894,
+    "riesgo_normalizado": 0.2441971928185105,
+    "tiempo_normalizado": 0.27725459550532017,
+    "instrumentos": [
+     "espectrometro",
+     "microscopio",
+     "camara_multiespectral"
+    ],
+    "dwell": {
+     "T2": 0.7089089145979678,
+     "T3": 0.7380687554120134,
+     "T1": 0.6297819792933619,
+     "T5": 0.6475748641425472,
+     "T4": 0.6876726301061826
+    },
+    "masa_kg": 9.0
+   }
+  ],
+  "mejor": [
+   {
+    "orden": [
+     "T2",
+     "T3",
+     "T1",
+     "T4",
+     "T5",
+     "T6"
+    ],
+    "fitness": 0.28695305914665836,
+    "ciencia": 34.02336376476413,
+    "distancia_celdas": 56.0,
+    "energia_wh": 330.16499365024754,
+    "riesgo": 13.30305809061739,
+    "tiempo_s": 14440.0,
+    "factible": true,
+    "penalizacion": 0.0,
+    "ciencia_normalizada": 0.6262929363049079,
+    "distancia_normalizada": 0.9032258064516129,
+    "energia_normalizada": 0.7768588085888177,
+    "riesgo_normalizado": 0.22589132864869285,
+    "tiempo_normalizado": 0.25878136200716845,
+    "instrumentos": [
+     "espectrometro",
+     "microscopio",
+     "radar_subsuelo"
+    ]
+   }
+  ],
+  "ops": {
+   "torneo": {
+    "indices": [
+     23,
+     18,
+     0
+    ],
+    "fitness": [
+     -2.0811029266738106,
+     -0.5404389424318279,
+     0.28695305914665836
+    ],
+    "ganador": 0
+   },
+   "cruce": {
+    "padre1": {
+     "perm": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      5
+     ],
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "dwell": [
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6,
+      0.6
+     ],
+     "instr": [
+      true,
+      false,
+      true,
+      true,
+      false
+     ]
+    },
+    "padre2": {
+     "perm": [
+      2,
+      0,
+      1,
+      3,
+      4,
+      5
+     ],
+     "mask": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+     ],
+     "dwell": [
+      0.5291877257086366,
+      0.5400856643513359,
+      0.7473090244028515,
+      0.583698354077365,
+      0.8429368890315025,
+      0.942554477195674
+     ],
+     "instr": [
+      true,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "hijo": {
+     "perm": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      5
+     ],
+     "mask": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+     ],
+     "dwell": [
+      0.5860271187486765,
+      0.5627714191541384,
+      0.6371350548638817,
+      0.5922192679623137,
+      0.6634910127027869,
+      0.6893578510386599
+     ],
+     "instr": [
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    }
+   },
+   "mutacion": {
+    "antes": {
+     "perm": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      5
+     ],
+     "mask": [
+      false,
+      true,
+      true,
+      false,
+      true,
+      true
+     ],
+     "dwell": [
+      0.5860271187486765,
+      0.5627714191541384,
+      0.6371350548638817,
+      0.5922192679623137,
+      0.6634910127027869,
+      0.6893578510386599
+     ],
+     "instr": [
+      true,
+      true,
+      true,
+      true,
+      false
+     ]
+    },
+    "despues": {
+     "perm": [
+      1,
+      2,
+      0,
+      3,
+      4,
+      5
+     ],
+     "mask": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+     ],
+     "dwell": [
+      0.4321425346193545,
+      0.5627714191541384,
+      0.6371350548638817,
+      0.5922192679623137,
+      0.6634910127027869,
+      0.6893578510386599
+     ],
+     "instr": [
+      false,
+      true,
+      false,
+      false,
+      false
+     ]
+    },
+    "tipo": [
+     "bitflip",
+     "bitflip",
+     "gauss"
+    ]
+   }
+  }
+ },
+ "CA05_lejos": {
+  "salidas": {
+   "velocidad": 0.3,
+   "cautela": 0.8457438016528926,
+   "retorno": 0.15425619834710746
+  },
+  "reglas": [
+   {
+    "id": "R7",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "lenta",
+     "cautela": "alta"
+    },
+    "descripcion": "Malla base riesgo alto × incertidumbre baja: velocidad lenta; cubre todo el espacio de entradas válidas para que siempre exista una orden de velocidad; con riesgo medio/alto la cautela sigue al riesgo."
+   },
+   {
+    "id": "R19",
+    "grado": 1.0,
+    "consecuentes": {
+     "retorno": "baja"
+    },
+    "descripcion": "Batería alta: retorno baja porque queda autonomía suficiente para continuar."
+   }
+  ],
+  "membresias": {
+   "distancia": {
+    "cerca": 0.0,
+    "media": 0.6,
+    "lejos": 0.0
+   },
+   "bateria": {
+    "critica": 0.0,
+    "baja": 0.0,
+    "media": 0.0,
+    "alta": 1.0
+   },
+   "inclinacion": {
+    "plana": 1.0,
+    "media": 0.0,
+    "fuerte": 0.0
+   },
+   "temperatura": {
+    "fria": 0.0,
+    "normal": 1.0,
+    "caliente": 0.0
+   },
+   "riesgo": {
+    "bajo": 0.0,
+    "medio": 0.0,
+    "alto": 1.0
+   },
+   "incertidumbre": {
+    "baja": 1.0,
+    "media": 0.0,
+    "alta": 0.0
+   }
+  }
+ },
+ "CA05_cerca": {
+  "salidas": {
+   "velocidad": 0.21746334310850443,
+   "cautela": 0.8457438016528926,
+   "retorno": 0.15425619834710746
+  },
+  "reglas": [
+   {
+    "id": "R7",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "lenta",
+     "cautela": "alta"
+    },
+    "descripcion": "Malla base riesgo alto × incertidumbre baja: velocidad lenta; cubre todo el espacio de entradas válidas para que siempre exista una orden de velocidad; con riesgo medio/alto la cautela sigue al riesgo."
+   },
+   {
+    "id": "R10",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "parar",
+     "cautela": "alta"
+    },
+    "descripcion": "Riesgo alto y distancia cerca: velocidad parar ante un barranco cercano."
+   },
+   {
+    "id": "R11",
+    "grado": 1.0,
+    "consecuentes": {
+     "velocidad": "lenta",
+     "cautela": "alta"
+    },
+    "descripcion": "Peligro conocido a menos de ~5 m (una celda): avanzar lento aunque el destino parezca seguro, porque la clasificación puede fallar."
+   },
+   {
+    "id": "R19",
+    "grado": 1.0,
+    "consecuentes": {
+     "retorno": "baja"
+    },
+    "descripcion": "Batería alta: retorno baja porque queda autonomía suficiente para continuar."
+   }
+  ],
+  "membresias": {
+   "distancia": {
+    "cerca": 1.0,
+    "media": 0.0,
+    "lejos": 0.0
+   },
+   "bateria": {
+    "critica": 0.0,
+    "baja": 0.0,
+    "media": 0.0,
+    "alta": 1.0
+   },
+   "inclinacion": {
+    "plana": 1.0,
+    "media": 0.0,
+    "fuerte": 0.0
+   },
+   "temperatura": {
+    "fria": 0.0,
+    "normal": 1.0,
+    "caliente": 0.0
+   },
+   "riesgo": {
+    "bajo": 0.0,
+    "medio": 0.0,
+    "alto": 1.0
+   },
+   "incertidumbre": {
+    "baja": 1.0,
+    "media": 0.0,
+    "alta": 0.0
+   }
+  }
+ },
+ "difuso_nan": {
+  "salidas": {
+   "velocidad": 0.0,
+   "cautela": 1.0,
+   "retorno": 1.0
+  },
+  "sin_reglas": [
+   "velocidad",
+   "cautela",
+   "retorno"
+  ]
+ },
+ "CA06": {
+  "entrada": [
+   8.0,
+   0.25,
+   0.35,
+   0.3,
+   0.6,
+   0.1,
+   0.5
+  ],
+  "probs": {
+   "seguro": 0.9884,
+   "rugoso": 0.006,
+   "blando": 0.0013,
+   "peligroso": 0.0042,
+   "precipicio": 0.0
+  },
+  "normalizada": {
+   "pendiente_deg": -0.297,
+   "rugosidad": -0.126,
+   "albedo": 0.763,
+   "textura": -0.155,
+   "inercia_termica": 0.598,
+   "caida_m": -0.529,
+   "granularidad": 0.62,
+   "camara_disponible": 0.226,
+   "lidar_disponible": 0.233
+  },
+  "entrada2": [
+   8.0,
+   0.25,
+   0.35,
+   0.3,
+   0.6,
+   3.0,
+   0.5
+  ],
+  "probs2": {
+   "seguro": 0.0,
+   "rugoso": 0.0,
+   "blando": 0.0,
+   "peligroso": 0.0003,
+   "precipicio": 0.9996
+  },
+  "recall": 0.9588235294117647
+ },
+ "CA07": {
+  "error": "ConfigError",
+  "mensaje": "Júpiter es un gigante gaseoso: no tiene superficie sólida accesible para un rover de ruedas (no hay suelo estable donde rodar). Sugerencia: use modo 'sonda'."
+ },
+ "CA07_sonda": {
+  "estado_final": "EXITO",
+  "objetivos_muestreados": 6,
+  "pasos": 118,
+  "violaciones_seguridad": 0
+ },
+ "CA08": {
+  "filas": [
+   {
+    "variante": "hibrido",
+    "semilla": 1,
+    "estado_final": "EXITO",
+    "frac_ciencia": 0.9531,
+    "pasos": 69,
+    "energia_consumida_wh": 359.58,
+    "longitud_ruta_m": 300.0
+   },
+   {
+    "variante": "sin_ag",
+    "semilla": 1,
+    "estado_final": "EXITO",
+    "frac_ciencia": 0.8463,
+    "pasos": 83,
+    "energia_consumida_wh": 360.77,
+    "longitud_ruta_m": 380.0
+   }
+  ],
+  "identico": true,
+  "reimport": 2
+ },
+ "B_lidar": {
+  "0.0": false,
+  "nan": false,
+  "inf": false,
+  "-1.0": false,
+  "25.0": false,
+  "3.2": true
+ },
+ "B_todos": {
+  "acciones": [
+   "esperar"
+  ],
+  "vetos": [
+   "S4_AVANCE_A_CIEGAS"
+  ],
+  "estados": [
+   "ALERTA"
+  ]
+ },
+ "B_sinruta": {
+  "estado": "ABORTADA",
+  "motivo": "sin ruta viable a un refugio durante 10 pasos (sin solución)",
+  "caidas": 0,
+  "pasos": 83
+ },
+ "B_eventos": {
+  "orden": [
+   [
+    "meteorito",
+    true
+   ],
+   [
+    "contacto_ficticio",
+    false
+   ],
+   [
+    "bateria_baja",
+    true
+   ],
+   [
+    "senal_anomala",
+    true
+   ],
+   [
+    "evento_raro",
+    false
+   ]
+  ],
+  "codigo": "S12_VIBRACION",
+  "meta": "refugio",
+  "determinista": true
+ },
+ "B_semilla": {
+  "pasos": 73,
+  "identica": true
+ },
+ "pesos": {
+  "tam_celda_m": 5.0,
+  "vel_max_ms": 0.05,
+  "bateria_wh": 500.0,
+  "reserva_frac": 0.15,
+  "critica_frac": 0.05,
+  "potencia_base_w": 25.0,
+  "potencia_traccion_w": 90.0,
+  "potencia_instr_w": 25.0,
+  "potencia_calefactor_w": 10.0,
+  "panel_w_1ua": 70.0,
+  "rtg_w": 45.0,
+  "estacion_recarga_w": 60.0,
+  "t_espera_s": 300.0,
+  "t_muestreo_s": 900.0,
+  "vel_min_frac": 0.15,
+  "umbral_veto_precipicio": 0.2,
+  "umbral_caida_lidar_m": 1.5,
+  "inclinacion_max_deg": 25.0,
+  "umbral_vibracion_ms2": 1.0,
+  "temp_max_interior_c": 85.0,
+  "temp_min_interior_c": -30.0,
+  "tau_termico_h": 20.0,
+  "desgaste_por_paso_pct": 0.02,
+  "desgaste_corrosivo_pct": 0.6,
+  "mecanico_min_pct": 30.0,
+  "pasos_dia": 60,
+  "pasos_noche": 30,
+  "latencia_enlace_pasos": 1,
+  "peso_riesgo_ruta": 6.0,
+  "pasos_max": 300,
+  "rango_sensor": 1
+ }
+}

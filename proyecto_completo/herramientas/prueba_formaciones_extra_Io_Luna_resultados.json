@@ -1,0 +1,113 @@
+{
+  "fase": "verde",
+  "cuerpos": [
+    {
+      "nombre": "Io",
+      "instancias": 352,
+      "vertices": 18339,
+      "contactos": 6933,
+      "maxError": 1.3415484245715703e-7,
+      "maxAltura": 0.4300000071525574,
+      "tipos": [
+        "depósito rojo de azufre",
+        "depósito amarillo de azufre",
+        "cono de azufre",
+        "fumarola de azufre",
+        "lava enfriada",
+        "fisura naranja de lava enfriada"
+      ],
+      "ocultas": 4,
+      "liberados": {
+        "geometrias": 6,
+        "materiales": 8,
+        "texturas": 6,
+        "instancias": 6
+      },
+      "pixelesDetalle": 62107,
+      "gpu": {
+        "programasConAlturas": 4,
+        "tipos": [
+          {
+            "tipo": "depósito rojo de azufre",
+            "cantidad": 73
+          },
+          {
+            "tipo": "depósito amarillo de azufre",
+            "cantidad": 73
+          },
+          {
+            "tipo": "cono de azufre",
+            "cantidad": 73
+          },
+          {
+            "tipo": "fumarola de azufre",
+            "cantidad": 73
+          },
+          {
+            "tipo": "lava enfriada",
+            "cantidad": 30
+          },
+          {
+            "tipo": "fisura naranja de lava enfriada",
+            "cantidad": 30
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "Luna",
+      "instancias": 2011,
+      "vertices": 122322,
+      "contactos": 28697,
+      "maxError": 4.135132911087247e-7,
+      "maxAltura": 0.3251049220561981,
+      "tipos": [
+        "microcráter",
+        "fondo de microcráter",
+        "eyecta",
+        "piedra de regolito"
+      ],
+      "ocultas": 7,
+      "liberados": {
+        "geometrias": 3,
+        "materiales": 4,
+        "texturas": 4,
+        "instancias": 4
+      },
+      "pixelesDetalle": 133023,
+      "gpu": {
+        "programasConAlturas": 1,
+        "tipos": [
+          {
+            "tipo": "microcráter",
+            "cantidad": 277
+          },
+          {
+            "tipo": "fondo de microcráter",
+            "cantidad": 277
+          },
+          {
+            "tipo": "eyecta",
+            "cantidad": 1385
+          },
+          {
+            "tipo": "piedra de regolito",
+            "cantidad": 72
+          }
+        ]
+      }
+    }
+  ],
+  "errores": [],
+  "extra": {
+    "instanciasLimite": 3000,
+    "recursosCreadosYLiberados": 26,
+    "mapaMinimo": true,
+    "lava": {
+      "a": 0.215,
+      "b": 0.2685616196983007
+    },
+    "opacidad": 0.2
+  },
+  "ok": true
+}

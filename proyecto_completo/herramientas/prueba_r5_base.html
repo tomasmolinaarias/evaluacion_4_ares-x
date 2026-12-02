@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ARES-X · prueba bases r5</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17191b;color:#eee;font:14px system-ui}#ui{position:fixed;z-index:2;top:12px;left:12px;padding:12px 15px;background:#151b20ef;border:1px solid #77818a;border-radius:9px;line-height:1.9}label{display:block}canvas{display:block}small{color:#b8c2c8}</style>
+<script type="importmap">{"imports":{"three":"https://esm.sh/three@0.170.0","three/addons/":"https://esm.sh/three@0.170.0/examples/jsm/"}}</script></head>
+<body><div id="ui"><b>ARES-X · bases operativas</b><br><label><input id="near" type="checkbox"> Rover cerca · bienvenida</label><label><input id="charge" type="checkbox"> Recargando · transferencia de energía</label><label><input id="night" type="checkbox"> Noche</label><small>Arrastra para orbitar · rueda para zoom</small></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.toneMapping=THREE.ACESFilmicToneMapping; document.body.appendChild(renderer.domElement);
+const scene=new THREE.Scene(); scene.background=new THREE.Color(0x17191d); scene.fog=new THREE.Fog(0x17191d,16,42);
+const camera=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,100); camera.position.set(3.8,3.5,5.9); const controls=new OrbitControls(camera,renderer.domElement); controls.target.set(0,.25,0); controls.update();
+scene.add(new THREE.HemisphereLight(0xc8d8e8,0x4c2417,2.0)); const sun=new THREE.DirectionalLight(0xffd3a0,3.2); sun.position.set(-4,8,5); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); sun.shadow.camera.left=-8; sun.shadow.camera.right=8; sun.shadow.camera.top=8; sun.shadow.camera.bottom=-8; scene.add(sun);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x8b5036,roughness:1})); ground.rotation.x=-Math.PI/2; ground.position.y=-.01; ground.receiveShadow=true; scene.add(ground);
+const rng=(i)=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+for(let i=0;i<140;i++){const r=.025+rng(i)*.11, rock=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),new THREE.MeshStandardMaterial({color:new THREE.Color().setHSL(.055+rng(i+5)*.04,.42,.24+rng(i+8)*.18),roughness:1})); rock.position.set((rng(i+2)-.5)*15,r*.48,(rng(i+3)-.5)*15); rock.rotation.set(rng(i+4),rng(i+6),rng(i+7)); rock.castShadow=true; scene.add(rock);}
+const src=await (await fetch('/ares_x/vista3d_base.js')).text(); const {crearBase}=new Function('THREE',src+'\nreturn {crearBase};')(THREE);
+const main=crearBase(THREE,{principal:true,color:0xd59b54}), shelter=crearBase(THREE,{principal:false,color:0x62c9d2}); main.position.set(-1.35,0,0); shelter.position.set(1.35,0,.15); scene.add(main,shelter);
+const near=document.querySelector('#near'), charge=document.querySelector('#charge'), night=document.querySelector('#night'); let last=performance.now(),elapsed=0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;elapsed+=dt; const ctx={roverCerca:near.checked,recargando:charge.checked,noche:night.checked?1:0}; main.userData.animar(dt,elapsed,ctx); shelter.userData.animar(dt,elapsed,ctx); renderer.render(scene,camera);requestAnimationFrame(frame);} requestAnimationFrame(frame);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+</script></body></html>

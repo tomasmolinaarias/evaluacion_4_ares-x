@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prueba intro ARES-X</title>
+<style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#fff;font:16px system-ui}#host{position:relative;width:100%;height:100%}#resultado{position:fixed;z-index:10000;left:12px;bottom:12px;background:#101827;color:#bdf;padding:10px;border-radius:8px}</style></head>
+<body><div id="host"></div><div id="resultado">Cargando catálogo…</div>
+<script type="module">
+const THREE = await import('https://esm.sh/three@0.170.0');
+const {OrbitControls} = await import('https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js');
+const catalogo = await (await fetch('./prueba_catalogo.json')).json();
+const source = await (await fetch('../ares_x/vista3d_intro.js')).text();
+const crearModulo = new Function('THREE','OrbitControls', source + '\nreturn {crearIntro};');
+const api = crearModulo(THREE, OrbitControls);
+const resultado=document.querySelector('#resultado');
+const intro=api.crearIntro({THREE,OrbitControls,contenedor:document.querySelector('#host'),catalogo,
+ alElegir:n=>{resultado.textContent='Elegido: '+n;},alSaltar:()=>{resultado.textContent='Saltar misión actual';}});
+window.intro=intro; window.resultado=resultado; intro.mostrar(); resultado.textContent='Intro lista · '+catalogo.length+' cuerpos';
+</script></body></html>

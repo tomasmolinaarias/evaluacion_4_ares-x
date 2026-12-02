@@ -1,0 +1,362 @@
+{
+ "Mercurio": {
+  "tipo": "Planeta rocoso, el más cercano al Sol",
+  "resumen": "Es el planeta más pequeño del Sistema Solar y tiene un núcleo metálico enorme en proporción a su tamaño. Casi no tiene atmósfera, así que su superficie sufre cambios extremos de temperatura entre el día y la noche.",
+  "datos": [
+   "Diámetro: ~4.880 km",
+   "Gravedad superficial: ~3,7 m/s²",
+   "Distancia media al Sol: ~0,39 UA (~58 millones de km)",
+   "Temperatura superficial: de ~-180 °C a ~430 °C",
+   "Un día solar dura ~176 días terrestres; el año, ~88 días",
+   "Atmósfera: exosfera extremadamente tenue"
+  ],
+  "por_que_explorar": "Permite entender cómo se formaron y evolucionaron los planetas rocosos internos. Además, se sospecha que hay hielo de agua en cráteres polares permanentemente en sombra.",
+  "peligros_para_un_rover": [
+   "Contrastes térmicos extremos que fatigan materiales y electrónica",
+   "Radiación solar intensa y sin atmósfera que la atenúe",
+   "Terreno con cráteres y pendientes, con mucha energía solar pero muy poco margen para disipar calor"
+  ],
+  "dato_curioso": "Por su rotación lenta y su órbita rápida, en algunos puntos el Sol puede parecer detenerse y retroceder brevemente en el cielo.",
+  "advertencia_cientifica": "El hielo en los polos es una hipótesis respaldada por datos indirectos; no se puede afirmar que sea accesible ni abundante."
+ },
+ "Venus": {
+  "tipo": "Planeta rocoso con atmósfera muy densa",
+  "resumen": "Tiene un tamaño parecido al de la Tierra, pero su atmósfera de dióxido de carbono provoca un efecto invernadero descontrolado. Es el planeta más caliente del Sistema Solar, aunque no es el más cercano al Sol.",
+  "datos": [
+   "Diámetro: ~12.100 km",
+   "Gravedad superficial: ~8,9 m/s²",
+   "Temperatura superficial: ~465 °C",
+   "Presión en superficie: ~92 veces la terrestre",
+   "Atmósfera: ~96 % CO₂, con nubes de ácido sulfúrico",
+   "Rotación retrógrada: ~243 días terrestres por vuelta"
+  ],
+  "por_que_explorar": "Ayuda a entender por qué un planeta similar a la Tierra evolucionó de forma tan distinta. También sirve para estudiar el clima y el vulcanismo.",
+  "peligros_para_un_rover": [
+   "Calor y presión que derriten o aplastan equipos comunes",
+   "Atmósfera corrosiva con ácido sulfúrico en las nubes",
+   "Muy poca luz solar en superficie y comunicaciones difíciles"
+  ],
+  "dato_curioso": "Un día en Venus (una rotación) dura más que su año alrededor del Sol.",
+  "advertencia_cientifica": "Hay discusión sobre vulcanismo activo actual; no se puede afirmar que lo haya con certeza, y la vida en la superficie es inviable."
+ },
+ "Tierra": {
+  "tipo": "Planeta rocoso habitado",
+  "resumen": "Es el único mundo donde se conoce vida. Tiene océanos de agua líquida, una atmósfera que protege y regula la temperatura, y tectónica de placas activa.",
+  "datos": [
+   "Diámetro: ~12.742 km",
+   "Gravedad superficial: ~9,8 m/s²",
+   "Temperatura media: ~15 °C",
+   "Presión atmosférica: ~1 bar al nivel del mar",
+   "Atmósfera: ~78 % nitrógeno y ~21 % oxígeno",
+   "Cobertura de agua: ~70 % de la superficie"
+  ],
+  "por_que_explorar": "Sirve como referencia para comparar a los demás mundos y para buscar señales de habitabilidad. Estudiarla ayuda a entender el clima y los cambios del planeta.",
+  "peligros_para_un_rover": [
+   "Océanos, selvas y montañas que dificultan el desplazamiento",
+   "Lluvia, corrosión y clima variable",
+   "Interferencia humana y fauna"
+  ],
+  "dato_curioso": "Su campo magnético ayuda a desviar el viento solar y proteger la atmósfera.",
+  "advertencia_cientifica": "La Tierra es referencia, pero no se pueden extrapolar sus condiciones a otros cuerpos; el oxígeno ambiental en otros mundos no sería aire respirable."
+ },
+ "Luna": {
+  "tipo": "Satélite natural de la Tierra",
+  "resumen": "Es el cuerpo extraterrestre más cercano y mejor conocido. Su superficie sin atmósfera conserva un registro antiguo de impactos, y su gravedad influye en las mareas terrestres.",
+  "datos": [
+   "Diámetro: ~3.475 km",
+   "Gravedad superficial: ~1,6 m/s² (~1/6 de la terrestre)",
+   "Distancia media a la Tierra: ~384.000 km",
+   "Temperatura: de ~-170 °C a ~120 °C",
+   "Rotación sincrónica: siempre muestra la misma cara",
+   "Atmósfera: exosfera casi inexistente"
+  ],
+  "por_que_explorar": "Guarda información sobre el origen de la Tierra y del Sistema Solar. Es también un campo de pruebas para tecnología de exploración.",
+  "peligros_para_un_rover": [
+   "Regolito fino y abrasivo que desgasta mecanismos",
+   "Noches lunares muy largas y frías (~14 días terrestres)",
+   "Cráteres, rocas y pendientes en zonas polares"
+  ],
+  "dato_curioso": "Se aleja de la Tierra unos pocos centímetros por año.",
+  "advertencia_cientifica": "Se ha detectado hielo de agua en algunos cráteres polares, pero no se puede afirmar su cantidad ni su facilidad de extracción."
+ },
+ "Marte": {
+  "tipo": "Planeta rocoso frío y seco",
+  "resumen": "Tiene una atmósfera delgada de dióxido de carbono y muestra señales claras de que antiguamente hubo agua líquida en su superficie. Hoy es un desierto helado con volcanes y cañones gigantes.",
+  "datos": [
+   "Diámetro: ~6.800 km",
+   "Gravedad superficial: ~3,7 m/s²",
+   "Temperatura media: ~-60 °C (rango amplio)",
+   "Presión atmosférica: ~0,6 % de la terrestre",
+   "Atmósfera: ~95 % CO₂",
+   "Día: ~24,6 horas; año: ~687 días terrestres"
+  ],
+  "por_que_explorar": "Es el mejor candidato para estudiar si hubo condiciones habitables en el pasado. También es un posible destino de futuras misiones humanas.",
+  "peligros_para_un_rover": [
+   "Tormentas de polvo que reducen la energía solar",
+   "Arenas blandas y terreno rocoso que atrapan ruedas",
+   "Frío extremo y radiación elevada por falta de campo magnético global"
+  ],
+  "dato_curioso": "Alberga el Monte Olimpo, uno de los volcanes más altos conocidos del Sistema Solar.",
+  "advertencia_cientifica": "Las pruebas de agua antigua no demuestran que haya existido vida; el CO₂ y trazas de oxígeno ambiental no son aire respirable."
+ },
+ "Titán": {
+  "tipo": "Luna de Saturno",
+  "resumen": "Es la mayor luna de Saturno y la única del Sistema Solar con una atmósfera densa. En su superficie hay lagos y ríos de metano y etano líquidos, además de dunas.",
+  "datos": [
+   "Diámetro: ~5.150 km",
+   "Gravedad superficial: ~1,35 m/s²",
+   "Temperatura superficial: ~-180 °C",
+   "Presión en superficie: ~1,5 veces la terrestre",
+   "Atmósfera: ~95 % nitrógeno, con metano",
+   "Órbita alrededor de Saturno: ~16 días"
+  ],
+  "por_que_explorar": "Tiene química orgánica compleja y un ciclo de líquidos parecido al del agua en la Tierra. Es un laboratorio natural para estudiar química prebiótica.",
+  "peligros_para_un_rover": [
+   "Frío criogénico que vuelve frágiles materiales y lubricantes",
+   "Lagos de hidrocarburos y terreno blando o desconocido",
+   "Atmósfera densa que dificulta las comunicaciones y la luz solar"
+  ],
+  "dato_curioso": "Por su atmósfera densa y baja gravedad, se discute si una persona podría volar con alas propias.",
+  "advertencia_cientifica": "La química orgánica de Titán no implica vida; sus compuestos pueden formarse sin procesos biológicos."
+ },
+ "Júpiter": {
+  "tipo": "Gigante gaseoso",
+  "resumen": "Es el planeta más grande del Sistema Solar y está formado sobre todo por hidrógeno y helio. No tiene superficie sólida accesible; en la simulación se usa una sonda atmosférica que desciende por sus capas.",
+  "datos": [
+   "Diámetro ecuatorial: ~143.000 km",
+   "Masa: ~318 veces la terrestre",
+   "Gravedad (a 1 bar): ~25 m/s²",
+   "Temperatura (a 1 bar): ~-110 °C",
+   "Composición: ~90 % H₂ y ~10 % He en número de moléculas",
+   "Día: ~10 horas; año: ~12 años terrestres"
+  ],
+  "por_que_explorar": "Su composición refleja la del gas primitivo del Sistema Solar. Su gran campo magnético y su sistema de lunas ayudan a entender cómo se forman los gigantes.",
+  "peligros_para_un_rover": [
+   "No hay suelo donde posarse: solo una sonda en descenso atmosférico",
+   "Presión y temperatura crecientes que destruyen equipos",
+   "Radiación y vientos violentos, además de tormentas gigantes"
+  ],
+  "dato_curioso": "La Gran Mancha Roja es una tormenta mayor que la Tierra que existe desde hace siglos.",
+  "advertencia_cientifica": "Su estructura interna profunda se conoce solo de forma indirecta; no se puede afirmar con precisión qué hay bajo las nubes."
+ },
+ "Saturno": {
+  "tipo": "Gigante gaseoso",
+  "resumen": "Es famoso por sus anillos de hielo y roca. No tiene superficie sólida accesible; en la simulación se usa una sonda atmosférica que desciende por sus capas de gas.",
+  "datos": [
+   "Diámetro ecuatorial: ~120.500 km",
+   "Masa: ~95 veces la terrestre",
+   "Densidad media: ~0,69 g/cm³ (menor que la del agua)",
+   "Gravedad (a 1 bar): ~10 m/s²",
+   "Temperatura (a 1 bar): ~-140 °C",
+   "Día: ~10,7 horas; año: ~29 años terrestres"
+  ],
+  "por_que_explorar": "Sus anillos y sus lunas son laboratorios para estudiar la dinámica planetaria. Su atmósfera permite comparar procesos con Júpiter.",
+  "peligros_para_un_rover": [
+   "Sin suelo sólido: solo cabe una sonda atmosférica",
+   "Vientos muy fuertes y presión creciente al descender",
+   "Anillos con partículas que amenazan trayectorias cercanas"
+  ],
+  "dato_curioso": "En el polo norte tiene una tormenta hexagonal de forma muy regular.",
+  "advertencia_cientifica": "Que sea menos denso que el agua es un promedio; no significa que pueda flotar en un océano real."
+ },
+ "Urano": {
+  "tipo": "Gigante helado",
+  "resumen": "Está compuesto sobre todo de agua, amoníaco y metano en estado de fluido denso, bajo una atmósfera de hidrógeno y helio. No tiene superficie sólida accesible; en la simulación se usa una sonda atmosférica.",
+  "datos": [
+   "Diámetro ecuatorial: ~51.000 km",
+   "Masa: ~14,5 veces la terrestre",
+   "Gravedad (a 1 bar): ~8,9 m/s²",
+   "Temperatura mínima en la atmósfera: ~-224 °C",
+   "Inclinación del eje: ~98° (rota casi acostado)",
+   "Año: ~84 años terrestres"
+  ],
+  "por_que_explorar": "Es uno de los planetas menos explorados y su inclinación extrema sugiere un impacto antiguo. Sirve como modelo de los exoplanetas de tamaño intermedio.",
+  "peligros_para_un_rover": [
+   "Sin suelo sólido: solo una sonda atmosférica",
+   "Frío extremo y vientos intensos",
+   "Distancia enorme (~19 UA) con comunicaciones lentas y poca luz solar"
+  ],
+  "dato_curioso": "Sus estaciones duran más de 20 años cada una por la inclinación del eje.",
+  "advertencia_cientifica": "Los datos sobre su interior son modelos indirectos; no se puede afirmar con certeza que haya océanos de agua bajo las nubes."
+ },
+ "Neptuno": {
+  "tipo": "Gigante helado",
+  "resumen": "Es el planeta más lejano del Sistema Solar y tiene una atmósfera con vientos muy rápidos. No tiene superficie sólida accesible; en la simulación se usa una sonda atmosférica.",
+  "datos": [
+   "Diámetro ecuatorial: ~49.200 km",
+   "Masa: ~17 veces la terrestre",
+   "Gravedad (a 1 bar): ~11 m/s²",
+   "Temperatura (a 1 bar): ~-200 °C",
+   "Vientos: hasta ~2.000 km/h",
+   "Año: ~165 años terrestres"
+  ],
+  "por_que_explorar": "Sus vientos extremos plantean preguntas sobre cómo se alimenta su atmósfera con tan poca energía solar. Además, es modelo de planetas similares fuera del Sistema Solar.",
+  "peligros_para_un_rover": [
+   "Sin suelo sólido: solo una sonda atmosférica",
+   "Vientos supersónicos y turbulencias",
+   "Gran distancia (~30 UA), muy poca luz y comunicaciones lentas"
+  ],
+  "dato_curioso": "Su existencia se predijo con cálculos matemáticos antes de observarlo con telescopio.",
+  "advertencia_cientifica": "Su estructura interna es una inferencia basada en modelos; no se puede afirmar su composición exacta."
+ },
+ "Ío": {
+  "tipo": "Luna de Júpiter",
+  "resumen": "Es el cuerpo con mayor actividad volcánica del Sistema Solar. Las fuerzas de marea de Júpiter calientan su interior y alimentan cientos de volcanes.",
+  "datos": [
+   "Diámetro: ~3.640 km",
+   "Gravedad superficial: ~1,8 m/s²",
+   "Temperatura superficial media: ~-140 °C (con zonas volcánicas mucho más calientes)",
+   "Más de 400 volcanes activos",
+   "Período orbital: ~1,8 días",
+   "Atmósfera: muy tenue, rica en dióxido de azufre"
+  ],
+  "por_que_explorar": "Permite estudiar cómo el calentamiento por marea impulsa vulcanismo extremo. Es un laboratorio para entender mundos calentados por su planeta.",
+  "peligros_para_un_rover": [
+   "Radiación de Júpiter muy intensa que daña la electrónica",
+   "Erupciones y coladas de lava impredecibles",
+   "Terreno inestable con depósitos de azufre"
+  ],
+  "dato_curioso": "Sus colores amarillos, rojos y blancos vienen de compuestos de azufre.",
+  "advertencia_cientifica": "Por su vulcanismo y radiación, no se espera un ambiente favorable para la vida; no se puede afirmar lo contrario sin evidencia."
+ },
+ "Europa": {
+  "tipo": "Luna de Júpiter",
+  "resumen": "Tiene una corteza de hielo y, según varias observaciones, un océano de agua líquida bajo ella. Es uno de los lugares más estudiados en la búsqueda de ambientes habitables.",
+  "datos": [
+   "Diámetro: ~3.120 km",
+   "Gravedad superficial: ~1,3 m/s²",
+   "Temperatura superficial: ~-160 °C",
+   "Océano subsuperficial: probablemente más agua que todos los océanos terrestres",
+   "Corteza de hielo: decenas de km (estimación incierta)",
+   "Atmósfera: exosfera muy tenue con algo de oxígeno"
+  ],
+  "por_que_explorar": "Su océano oculto, en contacto probable con roca, podría ofrecer condiciones habitables. Por eso se prioriza para entender dónde buscar vida.",
+  "peligros_para_un_rover": [
+   "Radiación muy intensa de Júpiter",
+   "Superficie de hielo fracturado y accidentado",
+   "Frío extremo y dificultad para perforar la corteza"
+  ],
+  "dato_curioso": "Su superficie tiene pocas cicatrices de impacto, lo que sugiere que se renueva geológicamente.",
+  "advertencia_cientifica": "Un océano subsuperficial no confirma vida; el oxígeno de su exosfera es tenue y no es respirable."
+ },
+ "Ganímedes": {
+  "tipo": "Luna de Júpiter",
+  "resumen": "Es la mayor luna del Sistema Solar, más grande que Mercurio. Es la única luna conocida con un campo magnético propio y posiblemente tiene un océano bajo el hielo.",
+  "datos": [
+   "Diámetro: ~5.270 km",
+   "Gravedad superficial: ~1,4 m/s²",
+   "Temperatura superficial: ~-160 °C",
+   "Período orbital: ~7 días",
+   "Campo magnético propio",
+   "Posible océano subsuperficial salado"
+  ],
+  "por_que_explorar": "Permite estudiar un mundo helado grande con interior diferenciado. Su magnetismo y su posible océano lo hacen único.",
+  "peligros_para_un_rover": [
+   "Radiación de Júpiter, aunque menor que en Ío y Europa",
+   "Superficie de hielo duro con terrenos oscuros y brillantes",
+   "Frío extremo"
+  ],
+  "dato_curioso": "Su tamaño supera al de Mercurio, aunque tiene menos masa.",
+  "advertencia_cientifica": "La existencia y características de su océano son inferencias; no se puede afirmar que sea habitable."
+ },
+ "Calisto": {
+  "tipo": "Luna de Júpiter",
+  "resumen": "Es una de las superficies más antiguas y con más cráteres del Sistema Solar. Está más lejos de Júpiter, por lo que recibe menos radiación que las otras lunas galileanas.",
+  "datos": [
+   "Diámetro: ~4.820 km",
+   "Gravedad superficial: ~1,2 m/s²",
+   "Temperatura superficial: ~-140 °C",
+   "Período orbital: ~16,7 días",
+   "Superficie muy antigua, con mucha craterización",
+   "Posible océano profundo (incierto)"
+  ],
+  "por_que_explorar": "Es un buen candidato para una base futura por su radiación más baja. Su superficie conserva un registro antiguo del Sistema Solar.",
+  "peligros_para_un_rover": [
+   "Terreno irregular con cráteres y material fino",
+   "Frío extremo",
+   "Comunicaciones lejanas y poca energía solar"
+  ],
+  "dato_curioso": "Casi no muestra actividad geológica reciente, así que parece casi congelada en el tiempo.",
+  "advertencia_cientifica": "La posibilidad de un océano profundo es incierta; no se puede afirmar que exista."
+ },
+ "Encélado": {
+  "tipo": "Luna de Saturno",
+  "resumen": "Es una luna pequeña y brillante cuyo polo sur expulsa chorros de vapor y partículas de hielo. Esto indica un océano de agua líquida bajo el hielo.",
+  "datos": [
+   "Diámetro: ~500 km",
+   "Gravedad superficial: ~0,11 m/s²",
+   "Temperatura superficial: ~-200 °C",
+   "Período orbital: ~1,4 días",
+   "Géiseres en el polo sur",
+   "Penachos con agua, sales y moléculas orgánicas simples"
+  ],
+  "por_que_explorar": "Sus chorros permiten analizar material del interior sin perforar. Es un candidato clave para estudiar ambientes habitables.",
+  "peligros_para_un_rover": [
+   "Gravedad muy baja, con riesgo de rebotar o perder contacto",
+   "Hielo de textura variable y fracturas",
+   "Frío extremo y comunicaciones lejanas"
+  ],
+  "dato_curioso": "Sus chorros alimentan uno de los anillos de Saturno.",
+  "advertencia_cientifica": "Un océano subsuperficial o una señal anómala no confirman vida; solo indican condiciones posibles."
+ },
+ "Tritón": {
+  "tipo": "Luna de Neptuno",
+  "resumen": "Es la mayor luna de Neptuno y orbita en sentido contrario a su rotación, lo que sugiere que fue capturada. Tiene una atmósfera muy tenue y señales de actividad en superficie.",
+  "datos": [
+   "Diámetro: ~2.710 km",
+   "Gravedad superficial: ~0,78 m/s²",
+   "Temperatura superficial: ~-235 °C",
+   "Órbita retrógrada: ~5,9 días",
+   "Atmósfera: nitrógeno muy tenue (~1 Pa)",
+   "Superficie de hielo de nitrógeno y agua"
+  ],
+  "por_que_explorar": "Probablemente es un objeto del cinturón de Kuiper capturado, así que permite estudiar esos mundos lejanos. También muestra posibles géiseres de nitrógeno.",
+  "peligros_para_un_rover": [
+   "Frío extremo, entre los más bajos del Sistema Solar",
+   "Hielo de nitrógeno inestable",
+   "Distancia enorme con poca luz solar y comunicaciones lentas"
+  ],
+  "dato_curioso": "Su órbita retrógrada indica que no se formó junto a Neptuno.",
+  "advertencia_cientifica": "Se ha propuesto un océano subsuperficial, pero no se puede afirmar que exista ni que haya vida."
+ },
+ "Plutón": {
+  "tipo": "Planeta enano del cinturón de Kuiper",
+  "resumen": "Es un mundo helado y lejano con montañas de hielo, llanuras de nitrógeno y una atmósfera muy tenue. Tiene un sistema de lunas, la mayor de las cuales es Caronte.",
+  "datos": [
+   "Diámetro: ~2.380 km",
+   "Gravedad superficial: ~0,62 m/s²",
+   "Temperatura superficial: ~-230 °C",
+   "Distancia al Sol: ~30 a 49 UA",
+   "Año: ~248 años terrestres",
+   "Atmósfera: muy tenue de nitrógeno"
+  ],
+  "por_que_explorar": "Representa a los objetos del cinturón de Kuiper y muestra que mundos pequeños pueden tener geología activa. Su atmósfera cambia con las estaciones.",
+  "peligros_para_un_rover": [
+   "Frío extremo que afecta materiales y baterías",
+   "Hielos de nitrógeno y metano de comportamiento incierto",
+   "Muy poca luz solar y comunicaciones con gran retraso"
+  ],
+  "dato_curioso": "Tiene una gran región clara en forma de corazón.",
+  "advertencia_cientifica": "Un posible océano interno es una hipótesis; no se puede afirmar que exista ni que haya vida."
+ },
+ "Ceres": {
+  "tipo": "Planeta enano del cinturón de asteroides",
+  "resumen": "Es el objeto más grande del cinturón de asteroides entre Marte y Júpiter. Tiene una superficie oscura con manchas brillantes de sales, que sugieren material salino traído desde el interior.",
+  "datos": [
+   "Diámetro: ~940 km",
+   "Gravedad superficial: ~0,28 m/s²",
+   "Temperatura superficial media: ~-105 °C",
+   "Día: ~9 horas; año: ~4,6 años terrestres",
+   "Distancia al Sol: ~2,8 UA",
+   "Atmósfera: prácticamente inexistente"
+  ],
+  "por_que_explorar": "Conserva información sobre los materiales primitivos del Sistema Solar. Sus sales y su posible hielo subsuperficial ayudan a entender el agua en asteroides grandes.",
+  "peligros_para_un_rover": [
+   "Gravedad muy baja, con riesgo de perder tracción",
+   "Superficie con cráteres y material suelto",
+   "Poca luz solar y comunicaciones a gran distancia"
+  ],
+  "dato_curioso": "Sus manchas brillantes de sales en el cráter Occator se ven desde lejos.",
+  "advertencia_cientifica": "Pudo tener agua líquida en el pasado, pero no se puede afirmar que haya o haya habido vida."
+ }
+}

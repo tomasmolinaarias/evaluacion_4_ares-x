@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARES-X · Compañero de exploración</title>
+<style>
+:root{color-scheme:dark;--ink:#e5e5de;--muted:#a9ada8;--line:#56615e;--amber:#f07827;--panel:#18201f}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171a1b;color:var(--ink);font:14px/1.4 system-ui,sans-serif}canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;inset:18px auto auto 18px;z-index:2;width:min(340px,calc(100vw - 36px));padding:16px 17px;background:linear-gradient(145deg,#171f20ed,#111719e8);border:1px solid #65706c;border-radius:13px;box-shadow:0 12px 38px #090d0f8c}
+h1{margin:0 0 5px;font-size:17px;font-weight:650;letter-spacing:.02em}p{margin:0 0 14px;color:var(--muted);font-size:12px}.row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}button{font:inherit;color:var(--ink);background:#293331;border:1px solid #66716c;border-radius:6px;padding:7px 10px;cursor:pointer;transition:background .16s,border-color .16s}button:hover{background:#3a4742;border-color:#9ca59c}button[aria-pressed="true"]{color:#fff4e5;background:#713c1c;border-color:#f07827}button:focus-visible{outline:2px solid #ffb464;outline-offset:2px}.label{color:#d7b58b;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin:13px 0 0}#status{margin-top:12px;padding-top:10px;border-top:1px solid #38423f;color:#c2c9c2;font-size:11px}#error{color:#ff9d83;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<aside id="hud" aria-label="Controles de prueba">
+  <h1>Unidad compañera · AX-04</h1><p>Orbe sonda de reconocimiento · Marte simulado</p>
+  <div class="label">Expresión óptica</div><div class="row" id="moods">
+    <button data-emocion="neutral" aria-pressed="true">Neutral</button><button data-emocion="feliz" aria-pressed="false">Feliz</button><button data-emocion="sorpresa" aria-pressed="false">Sorpresa</button><button data-emocion="alerta" aria-pressed="false">Alerta</button><button data-emocion="triste" aria-pressed="false">Triste</button>
+  </div>
+  <div class="label">Misión</div><div class="row"><button id="explorar" aria-pressed="true">Explorar terreno</button><button id="noche" aria-pressed="false">Noche: apagada</button></div>
+  <div id="status">Iniciando escena…</div><div id="error" role="alert"></div>
+</aside>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.170.0';
+import { OrbitControls } from 'https://esm.sh/three@0.170.0/examples/jsm/controls/OrbitControls.js';
+const status=document.getElementById('status'), error=document.getElementById('error');
+try {
+  const src=await (await fetch('../ares_x/vista3d_companero.js')).text();
+  const mod=new Function('THREE',src+'\nreturn __modCompanero(THREE);')(THREE);
+  const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;document.body.appendChild(renderer.domElement);
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x9c8773);scene.fog=new THREE.Fog(0x9c8773,8,20);
+  scene.add(new THREE.HemisphereLight(0xd7e5f1,0x694735,1.35));
+  const sun=new THREE.DirectionalLight(0xffd2a0,2.4);sun.position.set(-3,6,4);sun.castShadow=true;scene.add(sun);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x9e533b,roughness:.94,metalness:.02}));floor.rotation.x=-Math.PI/2;floor.position.y=-.018;floor.receiveShadow=true;scene.add(floor);
+  const dustMat=new THREE.MeshStandardMaterial({color:0x743c30,roughness:.98});
+  for(let i=0;i<18;i++){const r=.025+(i%5)*.012;const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),dustMat);const a=i*2.399;rock.position.set(Math.cos(a)*(1.5+(i%4)*.53),r*.55,Math.sin(a)*(1.1+(i%3)*.7));rock.scale.set(1.3,.65,1);rock.castShadow=true;scene.add(rock);}
+  const helper=mod.crearCompanero(THREE);scene.add(helper);
+  const camera=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,.05,60);camera.position.set(1.55,1.12,2.45);
+  const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.37,0);controls.enableDamping=true;controls.minDistance=1.1;controls.maxDistance=7;controls.maxPolarAngle=Math.PI*.49;
+  const base=new THREE.Vector3(-.22,.63,-.25), objetivo=new THREE.Vector3(.85,0,.52);
+  let emocion='neutral',explorando=true,noche=0,t0=performance.now(),last=t0;
+  document.querySelectorAll('[data-emocion]').forEach(b=>b.addEventListener('click',()=>{emocion=b.dataset.emocion;document.querySelectorAll('[data-emocion]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));
+  document.getElementById('explorar').addEventListener('click',e=>{explorando=!explorando;e.currentTarget.setAttribute('aria-pressed',String(explorando));e.currentTarget.textContent=explorando?'Explorar terreno':'Volver a la base';});
+  document.getElementById('noche').addEventListener('click',e=>{noche=noche?0:1;e.currentTarget.setAttribute('aria-pressed',String(!!noche));e.currentTarget.textContent=`Noche: ${noche?'encendida':'apagada'}`;});
+  function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,.05),t=(now-t0)/1000;last=now;
+    helper.userData.animar(dt,t,{explorando,objetivo,base,emocion,noche});controls.update();renderer.render(scene,camera);
+    status.textContent=`${emocion.toUpperCase()} · ${explorando?'ESCANEO ACTIVO':'REGRESO A BASE'} · ${noche?'NOCHE':'DÍA'}`;
+  }
+  requestAnimationFrame(frame);window.__companero=helper;window.__escena=scene;window.__pruebaListo=true;
+  window.__capturar=(emocionVista='neutral',scan=true,night=false)=>{emocion=emocionVista;explorando=scan;noche=night?1:0;document.querySelectorAll('[data-emocion]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.emocion===emocionVista)));const b=document.getElementById('explorar'),n=document.getElementById('noche');b.setAttribute('aria-pressed',String(scan));b.textContent=scan?'Explorar terreno':'Volver a la base';n.setAttribute('aria-pressed',String(night));n.textContent=`Noche: ${night?'encendida':'apagada'}`;status.textContent=`${emocionVista.toUpperCase()} · ${scan?'ESCANEO ACTIVO':'REGRESO A BASE'} · ${night?'NOCHE':'DÍA'}`;for(let i=0;i<100;i++)helper.userData.animar(.05,i*.05,{explorando:scan,objetivo,base,emocion:emocionVista,noche:night?1:0});renderer.render(scene,camera);document.body.offsetHeight;};
+  const query=new URLSearchParams(location.search);if(query.has('emocion'))await window.__capturar(query.get('emocion'),query.get('explorando')!=='0',query.get('noche')==='1');
+  addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+} catch(e){error.textContent=e.stack||String(e);status.textContent='Error al iniciar la escena';console.error(e);}
+</script>
+</body></html>

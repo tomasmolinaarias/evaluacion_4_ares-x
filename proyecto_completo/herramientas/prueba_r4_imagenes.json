@@ -1,0 +1,104 @@
+[
+  {
+    "caso": "Marte_amanecer",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 309197,
+    "cielo_rgb_medio": [
+      160.52,
+      127.4,
+      112.34
+    ],
+    "cielo_azul": 70740,
+    "aurora_verde": 0,
+    "aurora_violeta": 0,
+    "negro_fraccion": 0.0003791866028708134
+  },
+  {
+    "caso": "Marte_mediodia",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 346725,
+    "cielo_rgb_medio": [
+      203.89,
+      162.21,
+      105.55
+    ],
+    "cielo_azul": 0,
+    "aurora_verde": 0,
+    "aurora_violeta": 0,
+    "negro_fraccion": 1.9138755980861243e-05
+  },
+  {
+    "caso": "Marte_atardecer",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 333320,
+    "cielo_rgb_medio": [
+      174.26,
+      138.19,
+      115.48
+    ],
+    "cielo_azul": 54434,
+    "aurora_verde": 0,
+    "aurora_violeta": 0,
+    "negro_fraccion": 0.00028110047846889954
+  },
+  {
+    "caso": "Jupiter_aurora",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 466036,
+    "cielo_rgb_medio": [
+      62.9,
+      72.42,
+      42.22
+    ],
+    "cielo_azul": 2873,
+    "aurora_verde": 65835,
+    "aurora_violeta": 4004,
+    "negro_fraccion": 7.296650717703349e-05
+  },
+  {
+    "caso": "Titan_lluvia",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 313364,
+    "cielo_rgb_medio": [
+      188.39,
+      141.34,
+      58.98
+    ],
+    "cielo_azul": 0,
+    "aurora_verde": 0,
+    "aurora_violeta": 7,
+    "negro_fraccion": 0.0
+  },
+  {
+    "caso": "Pluton_nieve",
+    "resolucion": [
+      1100,
+      760
+    ],
+    "bytes": 338476,
+    "cielo_rgb_medio": [
+      0.81,
+      0.83,
+      0.86
+    ],
+    "cielo_azul": 501,
+    "aurora_verde": 0,
+    "aurora_violeta": 0,
+    "negro_fraccion": 0.4141866028708134
+  }
+]

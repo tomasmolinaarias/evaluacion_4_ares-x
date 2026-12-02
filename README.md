@@ -11,9 +11,20 @@ Prototipo académico (Inteligencia Artificial Aplicada): un rover simulado que d
 2. **Entorno de ejecución → Cambiar tipo de entorno de ejecución → CPU**.
 3. **Entorno de ejecución → Ejecutar todas**. La primera celda instala lo que falte.
 
-El notebook es autocontenido: trae todo el código y, al ejecutarse, genera las evidencias en `exports/`.
+El notebook es autocontenido: trae todo el código y, al ejecutarse, genera sus evidencias en `exports/`.
 La interfaz está en la sección **10. Centro de Control**. En pantallas angostas, el botón **MISIÓN** abre el panel
 de configuración y **«··· Más»** contiene «Elegir en el mapa».
+
+## Qué hay en el repositorio
+
+| Ubicación | Para qué |
+|---|---|
+| **`ARES_X.ipynb`** | **El archivo que se ejecuta.** Trae todo el código. |
+| `proyecto_completo/` | Código fuente (`ares_x/`), pruebas (`tests/`), evidencias (`exports/`), guías e instaladores para ejecutar en un computador. **No hace falta para Colab.** |
+
+Dentro de `proyecto_completo/` hay dos notebooks auxiliares que **no** son el principal:
+`ARES_X_demo.ipynb` (atajo local que abre solo la interfaz) y `ARES_X_ejecutado.ipynb` (copia ya ejecutada, como
+evidencia de que corrió sin errores).
 
 ## Video de la demostración
 

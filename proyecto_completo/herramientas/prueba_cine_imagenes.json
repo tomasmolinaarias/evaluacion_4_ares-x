@@ -1,0 +1,101 @@
+[
+  {
+    "archivo": "herramientas/prueba_cine_europa_bloom.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "9974342f4fafe92d2012500b1b0f85f0f9c0dcb7fbed950040106fb2530fa463",
+    "luminancia_media": 97.39235983314931,
+    "desviacion": 46.65049357176994,
+    "proporcion_blanco_saturado": 0.0026338792786161206
+  },
+  {
+    "archivo": "herramientas/prueba_cine_marte_bloom.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "e195261c7a7751193071e68086348d2f7d28e86e28a8e7659b01cead30d30df0",
+    "luminancia_media": 96.73686127469021,
+    "desviacion": 49.058003280221094,
+    "proporcion_blanco_saturado": 0.0032549687154950313
+  },
+  {
+    "archivo": "herramientas/prueba_cine_meteorito_lento.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "0664bdcaa61bbe488e4ccc8c222c633656ffaf6aff0566ff4a46acb29c9c3e0a",
+    "luminancia_media": 122.68585526315789,
+    "desviacion": 55.541124068660324,
+    "proporcion_blanco_saturado": 0.0002645380934854619
+  },
+  {
+    "archivo": "herramientas/prueba_cine_meteorito_recuperado.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "043c92e6997c0eb1536c975b705d9a0c269bfd854e0c09397b05cd27e7fe4eb8",
+    "luminancia_media": 120.78503021101704,
+    "desviacion": 54.24118229259758,
+    "proporcion_blanco_saturado": 0.00013801987486198014
+  },
+  {
+    "archivo": "herramientas/prueba_cine_sin_post.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "eb71ad31497dd9754e86e7bc4692fdee603fb7cc45c5f85f1ca44276b6b63dda",
+    "luminancia_media": 78.47836155072997,
+    "desviacion": 31.081234176634783,
+    "proporcion_blanco_saturado": 0.0
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_detras.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "37ccb6bef4160bc45ab17926dd025f314886ae2c39a620ce866ea4b8984c6c9b",
+    "luminancia_media": 118.91128389154704,
+    "desviacion": 63.131107186046876,
+    "proporcion_blanco_saturado": 0.00023003312476996689
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_general.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "ae590bbeea9469c627d80acabef3a96594f400631b47a4f3b5152ed19f10970f",
+    "luminancia_media": 97.75971506563612,
+    "desviacion": 29.89124908738404,
+    "proporcion_blanco_saturado": 0.0
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_lateral.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "6eadc78224be1e73830231097f49f4c72c96ed3f06443d916201a51a356bc71d",
+    "luminancia_media": 95.67362900257638,
+    "desviacion": 45.715434179997295,
+    "proporcion_blanco_saturado": 0.0
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_orbital.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "09e71cf27a1953d433c45a5c1540b4eed2203af86a8c29979daa1bd974872e86",
+    "luminancia_media": 111.59044135688873,
+    "desviacion": 39.24654660749798,
+    "proporcion_blanco_saturado": 0.0
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_rasante.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "3927bcb3f8dd368e42e792dc716107474a47a82300f5aa2c08e82fd1acc3801e",
+    "luminancia_media": 100.84804011777696,
+    "desviacion": 80.7530644606622,
+    "proporcion_blanco_saturado": 0.0
+  },
+  {
+    "archivo": "herramientas/prueba_cine_toma_tres_cuartos.png",
+    "ancho": 1280,
+    "alto": 900,
+    "sha256": "a0414a0dc2cab2e846166a1620d51c16c1e0680859e21fb7d87bcd54af3c7975",
+    "luminancia_media": 130.69105017789227,
+    "desviacion": 52.793909048787775,
+    "proporcion_blanco_saturado": 0.0002415347810084652
+  }
+]
